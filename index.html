@@ -56,7 +56,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .room[data-layout="wide"] .foot{color:#3F3A22}
 
 /* type inside the drawing */
-.t-name{font:italic 500 96px var(--serif);letter-spacing:-1.5px}
 .t-sans{font-weight:500;font-family:var(--sans)}
 .lbl{font:500 11px var(--sans);letter-spacing:.02em;fill:var(--ink)}
 
@@ -96,7 +95,9 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .evening .night{opacity:1}
 .changing :where(.scene *){transition:fill .9s,stroke .9s,stop-color .9s}
 .evening .lbl{fill:#F4EDE1}
+.evening [data-name="spotify"] .lbl{fill:#1E1814}
 .evening .uline{stroke:#F4EDE1!important}
+.evening [data-name="spotify"] .uline{stroke:#1E1814!important}
 .evening .ring{stroke:#6E1F2B!important}
 .room.evening .foot{color:#2A1F1A}
 /* a photo from the string, up close */
@@ -110,9 +111,18 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .memo a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .memo p{position:relative;margin-top:calc(min(66vw,42vh,300px) * -.215);font:italic 500 calc(min(66vw,42vh,300px) * .078)/1.2 var(--serif);color:var(--ink);transform:rotate(-2deg)}
 
+/* the phone and the earphones are connected, so they must not jump away from each other:
+   the phone only grows a little, the earphones swing from the point where the wire leaves the shelf */
+[data-name="tiktok"]:is(:hover,:focus-visible,:active) .lift{transform:scale(1.025)!important}
+[data-name="spotify"] :is(.lift,.wig),.idle [data-name="spotify"] .wig{transform-box:view-box!important;transform-origin:0 0!important}
+[data-name="spotify"]:is(:hover,:focus-visible,:active) .lift{transform:rotate(5deg)!important}
+
 /* always moving */
 .lamp{transform-origin:0 0;animation:lamp 6s ease-in-out infinite alternate}
 @keyframes lamp{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+/* the two flowers in the name turn a little, slowly */
+.name-flower{transform-box:fill-box;transform-origin:50% 50%;animation:turn 5s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes turn{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 .sway-b{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.7s ease-in-out infinite}
@@ -141,7 +151,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   background:var(--milk);color:var(--ink);padding:9px 16px;border-radius:999px;font:500 11.5px/1 var(--sans);white-space:nowrap;box-shadow:0 8px 20px -8px rgba(120,74,68,.45)}
 /* on desktop tiktok sits on the cream wall and linkedin on the matcha one */
 .room[data-layout="wide"] [data-name="tiktok"] .ring{stroke:var(--rose)!important}
-.room[data-layout="wide"] [data-name="linkedin"] .ring{stroke:var(--milk)}
+.room[data-layout="wide"] :is([data-name="linkedin"],[data-name="spotify"]) .ring{stroke:var(--milk)}
 .idle .hint{transform:translate(-50%,0)}
 
 /* round badge that follows the mouse (desktop only) */
@@ -225,7 +235,11 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   <g id="motes" pointer-events="none" transform="translate(300 104)"></g>
 
   <!-- name -->
-  <g data-at="name" transform="translate(24 102)"><text class="t-name" fill="#4C3732">tasya<tspan fill="#D98796">.</tspan></text></g>
+  <g data-at="name" transform="translate(24 102)"><g role="img" aria-label="tasya" transform="skewX(-8)"><!-- skewX is the tilt: 0 is straight up, -12 is more italic -->
+      <path fill="#4C3732" fill-rule="evenodd" d="M11.86 -47.32C9.55 -42.62 8.46 -39.18 3.55 -36.44C2.57 -35.90 1.13 -35.55 0.36 -34.72C0.02 -34.36 0.10 -34.12 0.04 -33.70C0.22 -33.55 0.26 -33.36 0.49 -33.25C1.50 -32.76 5.01 -33.25 6.36 -33.11C6.63 -31.56 6.48 -29.81 6.48 -28.19C6.48 -24.20 6.48 -20.21 6.48 -16.22C6.48 -12.39 6.15 -8.22 7.08 -4.47C7.38 -3.25 7.91 -2.10 8.82 -1.22C11.04 0.91 14.83 0.70 17.66 0.40C21.08 0.04 24.99 -1.33 26.88 -4.37L26.07 -5.60C23.07 -4.42 18.83 -1.73 15.53 -3.70C14.76 -4.16 14.27 -4.91 14.03 -5.76C12.64 -10.74 13.24 -19.91 13.24 -25.34C13.24 -27.94 13.00 -30.72 13.34 -33.27L26.01 -33.84L26.00 -37.34L13.33 -37.27L13.03 -47.31L11.86 -47.32ZM78.91 -12.93L77.26 -12.91L78.16 -2.06C80.33 -0.59 83.17 0.02 85.76 0.31C88.09 0.58 90.52 0.67 92.84 0.24C98.63 -0.83 103.49 -5.22 103.50 -11.39C103.52 -24.48 83.36 -21.97 83.22 -30.81C83.20 -31.95 83.37 -33.13 83.92 -34.15C85.01 -36.17 87.36 -36.88 89.51 -36.93C94.54 -37.03 97.43 -32.45 99.26 -28.48C99.92 -28.40 100.45 -28.41 101.07 -28.55C101.22 -30.80 100.96 -34.88 100.51 -37.10C97.07 -39.42 91.97 -39.84 87.94 -39.26C83.87 -38.68 79.63 -36.68 77.89 -32.72C77.11 -30.93 77.00 -28.94 77.32 -27.03C79.20 -15.92 98.85 -18.39 98.08 -7.92C97.92 -5.74 96.68 -3.86 94.77 -2.81C93.04 -1.84 90.91 -1.57 88.97 -1.91C85.00 -2.61 81.89 -5.94 80.23 -9.44C79.70 -10.57 79.36 -11.79 78.91 -12.93ZM58.47 -36.37C56.00 -37.20 53.61 -38.33 50.97 -38.59C47.96 -38.90 44.88 -38.41 42.07 -37.34C24.65 -30.68 25.10 -1.34 43.83 0.00C48.86 0.36 53.55 -1.55 56.43 -5.78C57.24 -6.97 57.75 -8.35 58.47 -9.54C58.95 -7.02 58.41 -4.37 59.95 -2.05C60.72 -0.89 61.95 -0.26 63.30 -0.05C67.25 0.56 71.00 -2.24 72.05 -6.02C71.80 -6.23 71.53 -6.62 71.14 -6.60C70.43 -6.57 67.97 -3.83 65.77 -5.91C65.25 -6.40 65.02 -7.14 64.91 -7.84C64.55 -10.24 64.83 -12.88 64.83 -15.31C64.81 -20.71 64.75 -26.10 64.77 -31.49C64.78 -33.83 65.05 -36.48 64.62 -38.75C64.35 -38.85 64.15 -39.03 63.83 -39.00C62.91 -38.90 59.64 -36.86 58.47 -36.37ZM176.37 -36.36C173.98 -37.24 171.63 -38.28 169.06 -38.58C165.70 -38.97 162.18 -38.34 159.11 -36.97C142.32 -29.50 143.45 -0.70 162.34 0.04C167.33 0.23 171.84 -1.88 174.58 -6.13C175.28 -7.20 175.74 -8.41 176.36 -9.51C176.91 -7.07 176.33 -4.44 177.82 -2.12C178.59 -0.92 179.83 -0.27 181.22 -0.05C185.27 0.57 188.78 -2.28 189.99 -6.02C189.74 -6.22 189.47 -6.60 189.07 -6.59C188.25 -6.56 185.91 -3.82 183.70 -5.91C183.20 -6.39 182.95 -7.07 182.85 -7.74C182.48 -10.08 182.80 -13.52 182.80 -15.97C182.79 -21.40 182.71 -26.82 182.69 -32.25C182.68 -34.35 182.94 -36.73 182.53 -38.76C182.22 -38.86 182.00 -39.03 181.64 -38.96C180.60 -38.78 177.66 -36.88 176.37 -36.36ZM105.47 -38.09L105.48 -36.54C107.11 -35.79 109.38 -35.73 110.55 -34.18C111.31 -33.17 123.05 -2.74 123.84 0.05C124.16 1.22 124.30 2.25 124.05 3.45C123.71 5.01 123.16 6.50 122.60 7.99C120.09 14.66 117.57 10.09 112.69 11.89C111.80 12.22 111.24 12.98 111.10 13.91C110.98 14.70 111.27 15.46 111.68 16.12C112.98 18.17 115.42 18.25 117.50 17.41C122.40 15.45 124.01 9.95 125.76 5.50C126.69 3.12 127.62 0.74 128.49 -1.66C130.78 -7.92 133.24 -14.13 135.64 -20.34C137.23 -24.46 138.50 -28.85 140.50 -32.79C142.18 -36.12 143.84 -35.32 146.67 -36.68L146.64 -38.06C144.02 -38.28 141.15 -37.72 138.46 -37.71C135.69 -37.69 132.89 -38.13 130.17 -38.11L130.16 -36.65C131.76 -36.05 136.16 -35.66 136.94 -34.16C137.41 -33.25 137.19 -31.89 136.94 -30.94C136.05 -27.52 134.51 -24.15 133.29 -20.83C132.24 -17.97 129.26 -8.73 128.03 -6.79C127.17 -8.32 126.72 -10.16 126.10 -11.83C124.39 -16.48 122.79 -21.17 121.07 -25.81C120.30 -27.90 118.77 -31.33 118.37 -33.38C118.30 -33.79 118.31 -34.19 118.50 -34.57C119.38 -36.24 123.20 -36.06 124.81 -36.58C124.89 -37.15 124.88 -37.55 124.76 -38.10C121.62 -38.09 118.43 -37.68 115.25 -37.71C112.05 -37.74 108.59 -38.29 105.47 -38.09ZM47.30 -35.57C30.85 -34.12 32.48 -4.13 47.64 -4.27C59.22 -4.38 61.41 -25.77 55.69 -32.56C53.64 -34.99 50.38 -35.84 47.30 -35.57ZM165.24 -35.57C148.80 -34.16 150.37 -4.19 165.52 -4.27C177.32 -4.33 179.43 -26.48 173.25 -32.97C171.21 -35.10 168.11 -35.81 165.24 -35.57Z"/>
+      <g transform="translate(46.7 -19.3)"><g class="name-flower" style="--dl:0s"><path fill="#E7B6BA" stroke="#E7B6BA" stroke-width=".7" stroke-linejoin="round" d="M-2.61 -3.66C-9.21 -11.26 9.98 -10.59 2.86 -3.47C8.01 -11.21 12.11 6.56 4.22 1.58C14.64 3.33 -1.36 14.95 -0.16 4.50C0.34 14.08 -13.93 2.11 -4.31 1.28C-13.55 6.10 -7.82 -12.63 -2.61 -3.66Z"/><path fill="#8EA160" d="M4.60 1.95Q8.01 0.90 9.44 4.81Q5.82 5.40 4.60 1.95Z"/><ellipse cx=".15" cy="-.1" rx="2.25" ry="2.1" fill="#F2DDA8"/></g></g>
+      <g transform="translate(164.5 -19.3)"><g class="name-flower" style="--dl:-2.4s"><path fill="#ECC9AC" stroke="#ECC9AC" stroke-width=".7" stroke-linejoin="round" d="M-3.01 -3.34C-10.73 -10.28 8.78 -11.99 2.18 -3.94C5.38 -13.52 14.10 3.59 4.41 0.90C13.62 2.05 -0.35 13.77 0.47 4.48C3.43 14.62 -14.03 5.33 -4.06 1.94C-12.15 7.12 -8.60 -11.16 -3.01 -3.34Z"/><path fill="#8EA160" d="M4.94 0.78Q8.00 -1.06 10.33 2.38Q6.96 3.83 4.94 0.78Z"/><ellipse cx=".15" cy="-.1" rx="2.25" ry="2.1" fill="#F2DDA8"/></g></g>
+    </g></g>
   <g data-at="tag" transform="translate(30 146)"><text class="t-sans" font-size="12.5" letter-spacing=".3" fill="#8B5C5E">tap anything on the shelves</text></g>
 
   <!-- shelves -->
@@ -369,6 +383,12 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     <g data-lbl="ig" transform="translate(100 340)"><rect x="-70" width="140" height="22" fill="transparent"/><text class="lbl" y="15" text-anchor="middle">instagram ↗︎</text><path class="uline" d="M-34 18.5H34"/></g>
   </a>
 
+  <!-- the wire from the phone to the edge of the shelf. It sits behind the phone, so the plug always stays in -->
+  <g id="wire" pointer-events="none" transform="translate(28 560)">
+    <g fill="none" stroke-linecap="round"><path class="lead" stroke="#D3BBAA" stroke-width="3"/><path class="lead" stroke="#FFFDF9" stroke-width="1.800"/></g>
+    <rect id="jack" x="-7" width="18" height="4.400" y="-2.200" rx="1.600" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".7"/>
+  </g>
+
   <!-- tiktok: phone playing a video, daisies -->
   <a class="obj" href="https://www.tiktok.com/@gung_tasya" target="_blank" rel="noopener" aria-label="TikTok, @gung_tasya" style="--i:1" data-name="tiktok">
     <g data-at="tt" transform="translate(108 560)"><g transform="translate(-112 -560)">
@@ -400,6 +420,26 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
       </g></g>
     </g></g>
     <g data-lbl="tt" transform="translate(108 560)"><rect x="-70" width="140" height="22" fill="transparent"/><text class="lbl" y="15" text-anchor="middle">tiktok ↗︎</text><path class="uline" d="M-24 18.5H24"/></g>
+  </a>
+
+  <!-- spotify: wired earphones, plugged into the phone and hanging off the shelf -->
+  <a class="obj" href="https://open.spotify.com/user/gungtasya" target="_blank" rel="noopener" aria-label="Spotify, gungtasya" style="--i:4" data-name="spotify">
+    <g data-at="sp" transform="translate(28 560)">
+      <rect x="-26" y="2" width="56" height="106" fill="transparent"/>
+      <g fill="#64803F"><g class="mote" style="--d:4.800s;--dx:-6px"><ellipse cx="-21.600" cy="58" rx="2.100" ry="1.600"/><ellipse cx="-15.600" cy="56.500" rx="2.100" ry="1.600"/><path d="M-19.800 58V49.500L-13.800 48V56.500" fill="none" stroke="#64803F" stroke-width="1.200" stroke-linejoin="round"/></g><g class="mote" style="--d:5.600s;--dl:-2.500s;--dx:8px"><ellipse cx="19.500" cy="66" rx="2.300" ry="1.700" transform="rotate(-18 19.500 66)"/><path d="M21.600 65.500V56.500C22 58.500 24.600 58.800 24.600 61.500" fill="none" stroke="#64803F" stroke-width="1.100" stroke-linecap="round"/></g></g>
+      <g transform="translate(0 16)"><g class="lift"><g class="wig"><g class="swing" style="--d:4.800s"><g transform="translate(0 -16)">
+        <ellipse class="ring" cx="0" cy="66" rx="24" ry="34"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 16V42C0 52-8 52-8 64M0 42C0 54 8 56 8 73" stroke="#D3BBAA" stroke-width="3"/>
+          <path d="M0 16V42C0 52-8 52-8 64M0 42C0 54 8 56 8 73" stroke="#FFFDF9" stroke-width="1.800"/>
+        </g>
+        <rect x="-2" y="36" width="4" height="8" rx="1.600" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".7"/>
+        <rect x="5.800" y="58" width="4.200" height="9" rx="2" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".7"/>
+        <g transform="translate(-8 62)"><path d="M-1.900 0H1.900V11H-1.900Z" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="-2.200" cy="13" rx="6" ry="5.300" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8"/><ellipse cx="-5.200" cy="13.200" rx="1.700" ry="3" fill="#8C7468"/></g>
+        <g transform="translate(8 71)"><path d="M-1.900 0H1.900V11H-1.900Z" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="2.200" cy="13" rx="6" ry="5.300" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8"/><ellipse cx="5.200" cy="13.200" rx="1.700" ry="3" fill="#8C7468"/></g>
+      </g></g></g></g></g>
+      <g transform="translate(3 90)"><text class="lbl" y="15" text-anchor="middle">spotify ↗︎</text><path class="uline" d="M-26 18.500H26"/></g>
+    </g>
   </a>
 
   <!-- behance: flower painting + brushes -->
@@ -484,14 +524,14 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   const CREAM='#F9F1E6', MATCHA='#A9B97A', BUTTER='#FAF0D0';
   const LAYOUTS={
     phone:{walls:[CREAM,MATCHA,BUTTER],w:400,h:850,lamp:[292,104],shelves:[[340],[560],[780]],label:1.1,
-      at:{name:[24,102,1],tag:[30,146,1],ig:[100,340,1],candle:[205,340,1],can:[240,340,.88],vase:[293,340,1],pothos:[367,340,1],hanging:[199,362,1],
-          tt:[104,560,1],be:[302,560,1],garland:[200,597,1],li:[106,780,1],books:[302,780,1]}},
+      at:{name:[25,104,.98],tag:[30,146,1],ig:[100,340,1],candle:[205,340,1],can:[240,340,.88],vase:[293,340,1],pothos:[367,340,1],hanging:[199,362,1],
+          tt:[104,560,1],sp:[31,560,1],be:[302,560,1],garland:[232,597,.96],li:[106,780,1],books:[302,780,1]}},
     tablet:{walls:[CREAM,MATCHA,BUTTER],w:600,h:850,lamp:[430,110],shelves:[[362],[574],[786]],label:1.15,
-      at:{name:[40,112,1.2],tag:[48,166,1.15],ig:[132,362,1.05],candle:[292,362,1.05],can:[366,362,1.05],vase:[428,362,1.15],pothos:[546,362,1.15],hanging:[300,384,1.2],
-          tt:[142,574,1.12],be:[456,574,1.12],garland:[280,608,1],li:[146,786,1.12],books:[450,786,1.12]}},
-    wide:{walls:[CREAM,MATCHA],w:900,h:600,lamp:[644,84],shelves:[[290,385],[538]],label:1.2,
-      at:{name:[44,176,1.65],tag:[54,250,1.4],ig:[490,290,1.15],tt:[656,290,1.12],can:[734,290,.92],vase:[793,290,1.1],pothos:[866,290,1.1],
-          li:[142,538,1.2],candle:[276,538,1.15],be:[408,538,1.18],potted:[566,538,1.12],garland:[716,333,.86],books:[738,538,1.2]}}
+      at:{name:[42,114,1.18],tag:[48,166,1.15],ig:[132,362,1.05],candle:[292,362,1.05],can:[366,362,1.05],vase:[428,362,1.15],pothos:[546,362,1.15],hanging:[300,384,1.2],
+          tt:[142,574,1.12],sp:[48,574,.95],be:[456,574,1.12],garland:[280,608,1],li:[176,786,1.12],books:[450,786,1.12]}},
+    wide:{walls:[CREAM,MATCHA],w:900,h:600,lamp:[662,84],shelves:[[290,362],[538]],label:1.2,
+      at:{name:[37,170,1.5],tag:[44,234,1.4],ig:[460,290,1.08],tt:[668,290,1.06],sp:[582,290,.86],can:[756,290,.84],vase:[805,290,1.04],pothos:[867,290,1],
+          li:[142,538,1.2],candle:[276,538,1.15],be:[408,538,1.18],potted:[553,538,1.08],garland:[730,333,.79],books:[738,538,1.2]}}
   };
 
   function screenHeight(){            /* the height you can really see, without the phone's address bar */
@@ -503,13 +543,13 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   const EVENING={};
   [
     /* walls and shelves */ 'F9F1E6 E3D5BE A9B97A CBB592 FAF0D0 D8C5A6 E9F0CB F6F1E8 F4F6DF FAF6EE E6CDAA 5E4030 CFAE86 452E22 F3E1C6 8C6748 C9A67C 3E2A1F',
-    /* words */ '4C3732 1E1814 D98796 6E1F2B 8B5C5E 6E1F2B 6B3440 F4EDE1',
+    /* words */ 'E7B6BA 9A3A45 ECC9AC C98A3C F2DDA8 E0BE78 8EA160 6C7249 4C3732 1E1814 D98796 6E1F2B 8B5C5E 6E1F2B 6B3440 F4EDE1',
     /* lamp, candle, string */ 'C2A184 2A1F1A F6DF9E 2A1F1A FCEFC9 43322A F4DB95 6E1F2B 6B4C44 2A1F1A F4E9DC E4D9C6 E3D2C0 CDBFA8 B98F80 7A5A3E D9B98F B8893E',
     /* whites */ 'FFFDF9 F4EDE1 FFFDF6 F4EDE1 FFFDF8 F4EDE1 FFF8F0 EDE4D3 FFF6F0 F4EDE1 F7EEE2 E9DFCE E9D3C4 DCCDB6 E9DCC6 B8A78C E5D6C6 CDBFA8 E3D2C6 CDBFA8 D9C8BE B9AA95',
     /* greens */ '64803F 565E3B 738F48 6C7249 86A154 8A9068 667A42 565E3B 6F8848 5E5A3C A3B672 7C8055 93AA5F 7C8055 86A544 8B9A50 CFDBA8 C6C99C B9C98C B3A87E EEF1DC F4EDE1',
     /* little photos */ 'F8D2B8 E8B370 B7CDD3 8E9670 EAD5B8 CDBFA8 CFE0E6 E7D3B0 D6E3E8 E7D3B0 F4C9CB 8C3B40 F5DDA6 C9A256 F6D3C6 E8B370 A8685C 6E1F2B EBDCC8 CDBFA8',
     /* flowers, vase, pots */ 'F2B3BC 9A3A45 E892A2 6E1F2B E68A9B 8C2F3B E9A2AE 8C2F3B E99AA8 8C2F3B F5C9A8 C98A3C F0A9B5 9A3A45 F7DE97 C9A256 E58C9C 7A2430 FBEBC0 F4EDE1 F3BFA6 C98A3C F8E0A2 E0BE78 B9606F 3E0F18 EFC765 C9A256 CBDAE3 EFE6D3 B4C6D1 CDBFA8 F3D98F B8893E F9E8B8 CDA35C F1CF7E B8893E DDB557 8E6A2E',
-    /* camera */ 'F2B6C3 4A332A F8D0D8 D8CCBB E397A4 B8893E E3DADD B9AA95 EADFE2 D8CCBB D5C6CB A89A88 F6C6D2 F4EDE1 E0C2C9 A89A88 8C7482 7A675A 4C3B47 2E2420 6D5766 5A483D',
+    /* camera */ 'F2B6C3 4A332A F8D0D8 D8CCBB E397A4 B8893E E3DADD B9AA95 EADFE2 D8CCBB D5C6CB A89A88 F6C6D2 F4EDE1 E0C2C9 A89A88 D3BBAA A08A72 8C7468 3E2A1F 8C7482 7A675A 4C3B47 2E2420 6D5766 5A483D',
     /* phone */ 'F6CBD2 2A1F1A E9AEB8 1E1814 F9DCC9 F6D08A F0B4BD C46B45 B9D0D6 7A3F2E F1DFC8 5E3B28 5A454C 0F0B09',
     /* sketchbook, laptop, books */ 'F4DE9F 2A1F1A DDB95C 6E1F2B DDBB92 C9A256 C5B4DA 8E5A22 E6CFC8 B9AA95 F9DDE2 D9B78A F3E3DB D8CCBB DFC7BD B9AA95 F3D08C C9A256 E9AEB6 6E1F2B EBC76C 2A1F1A'
   ].forEach(list=>list.split(' ').forEach((c,i,all)=>{if(i%2) EVENING['#'+all[i-1]]='#'+c;}));
@@ -548,6 +588,12 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
       $('use',g).setAttribute('x',s[1]??-2520);
     });
     $('#walls').innerHTML=L.walls.map((c,i)=>{const y=i?L.shelves[i-1][0]:-3000;const wall=f=>`<rect x="-3000" y="${y}" width="7000" height="${4000-y}" fill="${f}"/>`;return wall(c)+(c===MATCHA?wall('url(#paper)'):'');}).join('');
+
+    /* the earphone wire: from the side of the phone, one soft curve over the edge of the shelf */
+    {const [tx,,tz]=L.at.tt, [sx,sy,sz]=L.at.sp, jx=(tx-50.5*tz-sx)/sz, jy=-17*tz/sz;
+      $('#wire').setAttribute('transform',`translate(${sx} ${sy}) scale(${sz})`);
+      $('#jack').setAttribute('transform',`translate(${jx} ${jy}) rotate(-5)`);
+      $$('.lead').forEach(p=>p.setAttribute('d',`M${jx-6} ${jy+.5}C${jx*.3} ${jy+3} 0 ${jy*.6} 0 16`));}
 
     /* the lamp always hangs from the top of the screen */
     const [lx,ly]=L.lamp, drop=ly-top-104;
