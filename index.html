@@ -41,7 +41,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--wall);-webkit-text-size-adjust:100%}
 html,body,svg text{font-variant-emoji:text}
-body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
 /* the room: fills the whole screen at every size */
 .room{position:relative;width:100%;min-height:100vh;min-height:100svh;overflow:hidden;background-color:var(--wall)}
@@ -65,7 +65,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .obj .uline{stroke:var(--ink);stroke-width:1;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .45s}
 .obj:focus-visible .lift{transform:translateY(-7px) scale(1.03)}
 .obj:focus-visible .uline{stroke-dashoffset:0}
-.obj:focus-visible .ring{opacity:1}
+.obj:focus-visible .ring{opacity:1;stroke-width:1.4}
 .obj:active .lift{transform:translateY(-3px) scale(1.01)}
 #croissant{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pop{animation:in .6s ease both}
@@ -74,7 +74,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   .obj:hover .uline{stroke-dashoffset:0}
   .obj:hover .sway-b{animation-duration:.9s}
 }
-.ring{fill:none;stroke:var(--rose);stroke-width:1.4;stroke-dasharray:3 5;opacity:0;transform-box:fill-box;transform-origin:center}
+.ring{fill:url(#fairy);stroke:var(--rose);stroke-width:0;stroke-dasharray:3 5;opacity:0;transform-box:fill-box;transform-origin:center}
 
 /* things that react when you tap them */
 .play{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -100,16 +100,26 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .evening [data-name="spotify"] .uline{stroke:#1E1814!important}
 .evening .ring{stroke:#6E1F2B!important}
 .room.evening .foot{color:#2A1F1A}
-/* a photo from the string, up close */
-.memo{margin:auto;border:0;padding:0;background:none;text-align:center;cursor:pointer;outline:none;overflow:visible}
-.memo::backdrop{background:rgba(76,55,50,.45)}
-.memo svg{display:block;margin:auto;overflow:visible;transform:rotate(-2deg);filter:drop-shadow(0 18px 24px rgba(60,40,34,.35))}
-.memo[open] svg{animation:memo .5s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes memo{from{transform:translateY(-40px) scale(.6) rotate(8deg)}}
-.memo svg{width:min(66vw,42vh,300px)}
-.memo a{display:inline-block;margin-top:calc(min(66vw,42vh,300px) * .2);padding:14px 22px;border-radius:999px;background:var(--milk);color:var(--ink);font:500 14px/1 var(--sans);text-decoration:none;box-shadow:0 10px 24px -10px rgba(60,40,34,.6)}
-.memo a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.memo p{position:relative;margin-top:calc(min(66vw,42vh,300px) * -.215);font:italic 500 calc(min(66vw,42vh,300px) * .078)/1.2 var(--serif);color:var(--ink);transform:rotate(-2deg)}
+/* photos from the string, up close: a row you can swipe. Photo and words are one card, so they always arrive together */
+.memo{--w:min(66vw,42vh,300px);margin:auto;border:0;padding:0;background:none;width:min(100vw,calc(var(--w) * 3.1));max-width:none;max-height:none;overflow:visible;outline:none;text-align:center}
+.memo::backdrop{background:rgba(62,44,39,.62);animation:in .35s ease}
+.strip{display:flex;gap:calc(var(--w) * .1);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:44px calc(50% - var(--w) / 2);outline:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+@media (max-width:600px){.strip{gap:calc(var(--w) * .03);-webkit-mask-image:none;mask-image:none}}
+.card{flex:none;width:var(--w);scroll-snap-align:center;scroll-snap-stop:always;cursor:pointer;background:var(--milk);padding:calc(var(--w) * .07) calc(var(--w) * .07) 0;box-shadow:0 18px 26px -8px rgba(60,40,34,.4);
+  filter:brightness(.8) saturate(.85);transform:rotate(2deg) scale(.86);transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.card.now{filter:none;transform:rotate(-2deg);cursor:default}
+.card :is(img,svg){display:block;width:100%;aspect-ratio:3/4;object-fit:cover;-webkit-user-drag:none}
+.card p{display:grid;place-items:center;height:calc(var(--w) * .24);font:italic 500 calc(var(--w) * .078)/1.2 var(--serif);color:var(--ink)}
+.memo nav{display:flex;justify-content:center;align-items:center;gap:12px}
+.memo :is(a,button){border:0;border-radius:999px;background:var(--milk);color:var(--ink);font:500 14px/1 var(--sans);text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -10px rgba(60,40,34,.6);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.memo a{padding:15px 22px}
+.memo button{width:44px;height:44px;display:grid;place-items:center;transition:opacity .3s}
+.memo button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.memo button[aria-disabled=true]{opacity:.35;cursor:default}
+.memo :is(a,button):focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.memo .shut{position:fixed;top:calc(16px + env(safe-area-inset-top));right:16px}
 
 /* the phone and the earphones are connected, so they must not jump away from each other:
    the phone only grows a little, the earphones swing from the point where the wire leaves the shelf */
@@ -145,8 +155,8 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 /* nobody touched anything for a bit: show what's clickable */
 .idle .obj .wig{transform-box:fill-box;transform-origin:50% 100%;animation:nudge 4s ease-in-out infinite;animation-delay:calc(var(--i,0) * .5s)}
 @keyframes nudge{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-2.5deg)}84%{transform:rotate(2deg)}90%{transform:rotate(-.8deg)}}
-.idle .ring{animation:ring 2.4s ease-out infinite;animation-delay:calc(var(--i,0) * .5s)}
-@keyframes ring{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.07)}}
+.idle .ring{animation:ring 10s ease-in-out infinite;animation-delay:calc(var(--i,0) * 2s)}
+@keyframes ring{0%,26%,100%{opacity:0}13%{opacity:.85}}
 .hint{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;transform:translate(-50%,220%);transition:transform .6s cubic-bezier(.2,.9,.2,1.1);pointer-events:none;
   background:var(--milk);color:var(--ink);padding:9px 16px;border-radius:999px;font:500 11.5px/1 var(--sans);white-space:nowrap;box-shadow:0 8px 20px -8px rgba(120,74,68,.45)}
 /* on desktop tiktok sits on the cream wall and linkedin on the matcha one */
@@ -154,11 +164,16 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .room[data-layout="wide"] :is([data-name="linkedin"],[data-name="spotify"]) .ring{stroke:var(--milk)}
 .idle .hint{transform:translate(-50%,0)}
 
-/* round badge that follows the mouse (desktop only) */
-.cursor{position:fixed;left:0;top:0;z-index:6;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;pointer-events:none;background:var(--milk);color:var(--ink);box-shadow:0 8px 20px -8px rgba(120,74,68,.45);
-  display:grid;place-items:center;text-align:center;font:500 11px/1.25 var(--sans);scale:0;transition:scale .3s cubic-bezier(.2,.9,.3,1.3)}
-.cursor.on{scale:1}
+/* fairy light that follows the mouse (desktop only). It fades in on things you can tap,
+   and fades out when you leave or when the mouse rests for a moment */
+.cursor{position:fixed;left:0;top:0;z-index:6;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;pointer-events:none;color:#4C3732;
+  background:radial-gradient(circle closest-side,rgba(255,240,150,.96) 0,rgba(255,230,105,.88) 34%,rgba(255,219,84,.45) 60%,rgba(255,214,80,0) 100%);
+  display:grid;place-items:center;text-align:center;font:500 11.5px/1.25 var(--sans);opacity:0;transition:opacity .7s ease}
+.cursor.on{opacity:1;transition-duration:.45s}
 .cursor b{display:block;font-size:15px;font-weight:400}
+.cursor svg{position:absolute;inset:-14px;width:160px;height:160px;overflow:visible}
+.cursor path{transform-box:fill-box;transform-origin:center;opacity:0;animation:twinkle var(--d,1.8s) ease-in-out var(--dl,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -174,6 +189,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
     <radialGradient id="lampLight"><stop offset="0" stop-color="#FFFBEF" stop-opacity=".95"/><stop offset=".45" stop-color="#FFFBEF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFBEF" stop-opacity="0"/></radialGradient>
     <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF4" stop-opacity=".7"/><stop offset="1" stop-color="#FFFDF4" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fairy"><stop offset="0" stop-color="#FFE885" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFDF70" stop-opacity="0"/></radialGradient>
     <radialGradient id="warm"><stop offset="0" stop-color="#FFE3AE" stop-opacity=".8"/><stop offset="1" stop-color="#FFE3AE" stop-opacity="0"/></radialGradient>
     <radialGradient id="contact"><stop offset="0" stop-color="#5A3F38" stop-opacity=".28"/><stop offset="1" stop-color="#5A3F38" stop-opacity="0"/></radialGradient>
     <linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3F38" stop-opacity=".16"/><stop offset="1" stop-color="#5A3F38" stop-opacity="0"/></linearGradient>
@@ -504,8 +520,8 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 </main>
 
 <div class="hint" aria-hidden="true">psst, tap anything on the shelves</div>
-<dialog class="memo" aria-label="a memory"><svg viewBox="-15 -2 30 36" aria-hidden="true"></svg><p></p><a target="_blank" rel="noopener">see the post ↗︎</a></dialog>
-<div class="cursor" aria-hidden="true"><span></span></div>
+<dialog class="memo" aria-label="photos"><div class="strip" tabindex="-1"></div><nav><button type="button" class="prev" aria-label="previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg></button><a target="_blank" rel="noopener">see the post ↗︎</a><button type="button" class="next" aria-label="next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.500 12.500 9 7 14.500"/></svg></button></nav><button type="button" class="shut" aria-label="close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button></dialog>
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 160 160"><path style="--d:1.7s;--dl:-0.2s" fill="#FFD84A" d="M127.2 68.7Q128.2 73.8 133.3 74.8Q128.2 75.7 127.2 80.8Q126.2 75.7 121.1 74.8Q126.2 73.8 127.2 68.7Z"/><path style="--d:2.3s;--dl:-0.5s" fill="#FFF6C4" d="M133.1 113.2Q134.3 119.7 140.8 120.9Q134.3 122.2 133.1 128.6Q131.8 122.2 125.4 120.9Q131.8 119.7 133.1 113.2Z"/><path style="--d:1.6s;--dl:-0.5s" fill="#FFE680" d="M88.2 125.8Q89.0 130.2 93.4 131.0Q89.0 131.8 88.2 136.2Q87.4 131.8 83.0 131.0Q87.4 130.2 88.2 125.8Z"/><path style="--d:2.4s;--dl:-0.5s" fill="#FFD84A" d="M38.1 121.8Q39.3 128.3 45.8 129.5Q39.3 130.8 38.1 137.2Q36.8 130.8 30.3 129.5Q36.8 128.3 38.1 121.8Z"/><path style="--d:2.4s;--dl:-2.1s" fill="#FFF6C4" d="M25.4 97.5Q26.6 103.8 32.8 105.0Q26.6 106.2 25.4 112.4Q24.2 106.2 18.0 105.0Q24.2 103.8 25.4 97.5Z"/><path style="--d:2.1s;--dl:-0.4s" fill="#FFE680" d="M21.4 62.4Q22.5 68.4 28.6 69.6Q22.5 70.7 21.4 76.8Q20.2 70.7 14.2 69.6Q20.2 68.4 21.4 62.4Z"/><path style="--d:2.5s;--dl:-1.3s" fill="#FFD84A" d="M56.0 31.2Q57.3 38.1 64.2 39.4Q57.3 40.8 56.0 47.7Q54.7 40.8 47.7 39.4Q54.7 38.1 56.0 31.2Z"/><path style="--d:2.5s;--dl:-2.0s" fill="#FFF6C4" d="M86.1 6.7Q87.1 12.4 92.9 13.5Q87.1 14.5 86.1 20.3Q85.0 14.5 79.3 13.5Q85.0 12.4 86.1 6.7Z"/><path style="--d:2.0s;--dl:-0.4s" fill="#FFE680" d="M122.2 37.9Q123.3 43.7 129.1 44.8Q123.3 45.9 122.2 51.7Q121.1 45.9 115.3 44.8Q121.1 43.7 122.2 37.9Z"/></svg><span></span></div>
 
 <script>
 (function(){
@@ -650,10 +666,15 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   let badge=()=>{};
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     const cur=$('.cursor'), ct=$('span',cur);
-    addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;},{passive:true});
+    let over=false, rest;
+    const show=()=>{cur.classList.add('on');clearTimeout(rest);rest=setTimeout(hide,1800);};   /* mouse resting: the light fades away */
+    const hide=()=>{cur.classList.remove('on');clearTimeout(rest);};
+    addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;if(over) show();},{passive:true});
+    addEventListener('click',hide);
+    document.documentElement.addEventListener('pointerleave',()=>{over=false;hide();});
     badge=a=>{
-      a.addEventListener('pointerenter',()=>{ct.innerHTML=a.dataset.tip||`my<b>↗︎</b>${a.dataset.name}`;cur.classList.add('on');});
-      a.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+      a.addEventListener('pointerenter',()=>{over=true;ct.innerHTML=a.dataset.tip||`my<b>↗︎</b>${a.dataset.name}`;show();});
+      a.addEventListener('pointerleave',()=>{over=false;hide();});
     };
     $$('.obj').forEach(badge);
   }
@@ -748,7 +769,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   play(can,'water','Watering can. Water the flowers',water);
   play($('[data-at="vase"]'),'water','Flowers. Water them',water);
 
-  /* photos on the string: tap to see one up close, with a link to the post. Change the words and links here */
+  /* photos on the string: tap to see one up close, swipe or use the arrows for the next, with a link to each post. Change the words and links here */
   const MEMORIES=[
     ['beach till sunset','https://www.instagram.com/p/DX6zKItj926/'],
     ['worth the early hike','https://www.instagram.com/p/DNNylm3PDG-/'],
@@ -757,18 +778,56 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     ['getting lost in new streets','https://www.instagram.com/p/DRcWuyEj0zk/'],
     ['home','https://www.instagram.com/p/DYM5KdWD41a/']
   ];
-  const memo=$('.memo');
-  $$('[data-at="garland"] .swing').forEach((g,i)=>play(g,'look','Photo: '+MEMORIES[i][0],()=>{
-    const pic=$('svg',memo), photo=(window.POSTS||[])[i];
-    pic.setAttribute('viewBox',photo?'-15 -2 30 43':'-15 -2 30 36');
-    if(photo){            /* the real photo from the post */
-      pic.replaceChildren();
-      el('rect',{x:-13,y:0,width:26,height:39,fill:'#FFFDF9'},pic);
-      el('image',{href:photo,x:-11,y:2,width:22,height:29.4,preserveAspectRatio:'xMidYMid slice'},pic);
-    }else pic.replaceChildren(...[...g.firstElementChild.children].map(n=>n.cloneNode(true)));
-    $('p',memo).textContent=MEMORIES[i][0];$('a',memo).href=MEMORIES[i][1];memo.showModal();
-  }));
-  memo.addEventListener('click',()=>memo.close());
+  const memo=$('.memo'), strip=$('.strip',memo), hangers=$$('[data-at="garland"] .swing');
+  let cards=[], now=0, want=0;
+  const makeCards=()=>{
+    if(cards.length) return;
+    cards=MEMORIES.map(([words],i)=>{
+      const c=document.createElement('div'), p=document.createElement('p'), photo=(window.POSTS||[])[i];
+      let pic;
+      if(photo){pic=new Image();pic.alt='';pic.draggable=false;pic.src=photo;}      /* the real photo from the post */
+      else{pic=document.createElementNS(NS,'svg');pic.setAttribute('viewBox','-11 2 22 29.4');pic.append(...[...hangers[i].firstElementChild.children].map(n=>n.cloneNode(true)));}
+      c.className='card';p.textContent=words;c.append(pic,p);strip.append(c);
+      c.addEventListener('click',()=>go(i));
+      return c;
+    });
+  };
+  const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+  const mark=i=>{
+    now=i;cards.forEach((c,k)=>c.classList.toggle('now',k===i));
+    $('a',memo).href=MEMORIES[i][1];$('a',memo).setAttribute('aria-label','see the post: '+MEMORIES[i][0]);
+    $('.prev',memo).setAttribute('aria-disabled',i===0);$('.next',memo).setAttribute('aria-disabled',i===cards.length-1);
+  };
+  const go=i=>{want=Math.max(0,Math.min(cards.length-1,i));strip.scrollTo({left:want*step(),behavior:calm?'auto':'smooth'});};
+  let settle;
+  strip.addEventListener('scroll',()=>{
+    if(!memo.open) return;
+    const i=Math.max(0,Math.min(cards.length-1,Math.round(strip.scrollLeft/step()))); if(i!==now) mark(i);
+    clearTimeout(settle);settle=setTimeout(()=>{want=now;},140);
+  },{passive:true});
+  const look=async i=>{
+    makeCards();
+    /* wait until the photo is ready, so it never shows up after the words */
+    const pic=cards[i].firstElementChild;
+    if(pic.decode) await Promise.race([pic.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+    if(memo.open) return;
+    memo.showModal();strip.scrollLeft=i*step();want=i;mark(i);strip.focus({preventScroll:true});
+    if(calm) return;
+    memo.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'});
+    cards[i].animate([{transform:'translateY(-14px) scale(.7) rotate(6deg)'},{transform:'rotate(-2deg)'}],{duration:550,easing:'cubic-bezier(.2,.9,.3,1.15)'});
+  };
+  const shut=()=>{
+    if(calm){memo.close();return;}
+    memo.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>memo.close();
+  };
+  hangers.forEach((g,i)=>play(g,'look','Photo: '+MEMORIES[i][0],()=>look(i)));
+  $('.prev',memo).addEventListener('click',()=>go(want-1));
+  $('.next',memo).addEventListener('click',()=>go(want+1));
+  $('.shut',memo).addEventListener('click',shut);
+  memo.addEventListener('click',e=>{if(e.target===memo||e.target===strip) shut();});      /* tap next to the photos to close */
+  memo.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(want+d);}});
+  addEventListener('resize',()=>{if(memo.open) strip.scrollLeft=now*step();});
+  addEventListener('load',()=>setTimeout(makeCards,300));
 
   /* secret: tap the croissant 5 times quickly and the books turn into a link.
      Nothing shows before that, and a refresh hides it again. */
