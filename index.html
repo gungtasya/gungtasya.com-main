@@ -62,7 +62,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 /* things you can click */
 .obj{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .obj .lift{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.obj .uline{stroke:var(--ink);stroke-width:1;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .45s}
+.obj .uline{stroke:var(--ink);stroke-width:1;stroke-dasharray:180;stroke-dashoffset:180;transition:stroke-dashoffset .45s}
 .obj:focus-visible .lift{transform:translateY(-7px) scale(1.03)}
 .obj:focus-visible .uline{stroke-dashoffset:0}
 .obj:focus-visible .ring{opacity:1;stroke-width:1.4}
@@ -74,7 +74,8 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
   .obj:hover .uline{stroke-dashoffset:0}
   .obj:hover .sway-b{animation-duration:.9s}
 }
-.ring{fill:url(#fairy);stroke:var(--rose);stroke-width:0;stroke-dasharray:3 5;opacity:0;transform-box:fill-box;transform-origin:center}
+.ring{fill:url(#fairy);stroke:var(--rose);stroke-width:0;stroke-dasharray:3 5;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(1.3)}
+.obj:focus-visible .ring{transform:none}
 
 /* things that react when you tap them */
 .play{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -85,6 +86,9 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 /* the flowers drink, new ones open */
 .bud{transform:scale(0);transition:transform .8s cubic-bezier(.3,1.7,.5,1)}
 .bud.open{transform:scale(var(--z))}
+/* a tiny wiggle on hover, calmer than the main links (see wobble in the script) */
+.wob{transform-box:fill-box;transform-origin:50% 100%}
+.wob.top{transform-origin:50% 0}
 .can-shadow{transition:opacity .3s}
 .busy .can-shadow{opacity:0}
 .can-wig{transform-box:fill-box;transform-origin:50% 100%}
@@ -141,6 +145,9 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 @keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.1)}}
 /* hangs from the top: photos, vines */
 .swing{animation:swing var(--d,5s) ease-in-out infinite alternate}
+/* the photos on the string: a little breeze every 3 seconds, from left to right */
+[data-at="garland"] .swing{animation:breeze 3s ease-in-out var(--b,0s) infinite}
+@keyframes breeze{0%,62%,100%{transform:rotate(0)}12%{transform:rotate(-6deg)}26%{transform:rotate(4.5deg)}39%{transform:rotate(-2.5deg)}51%{transform:rotate(1.2deg)}}
 @keyframes swing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 /* the digicam takes a photo now and then */
 .flash{opacity:0;transform-box:fill-box;transform-origin:center;animation:flash 6s ease-out infinite}
@@ -162,7 +169,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 /* on desktop tiktok sits on the cream wall and linkedin on the matcha one */
 .room[data-layout="wide"] [data-name="tiktok"] .ring{stroke:var(--rose)!important}
 .room[data-layout="wide"] :is([data-name="linkedin"],[data-name="spotify"]) .ring{stroke:var(--milk)}
-.idle .hint{transform:translate(-50%,0)}
+:is(.idle,.hello) .hint{transform:translate(-50%,0)}
 
 /* fairy light that follows the mouse (desktop only). It fades in on things you can tap,
    and fades out when you leave or when the mouse rests for a moment */
@@ -234,29 +241,29 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
   <circle id="light" cx="300" cy="104" r="420" fill="url(#lampLight)"/>
 
   <!-- tulip lamp -->
-  <g data-at="lamp" transform="translate(300 0)">
+  <g data-at="lamp" transform="translate(292 0)">
     <g class="lamp">
       <path id="cord" d="M0 0V72" stroke="#C2A184" stroke-width="1.3"/>
       <g id="lampHead"><g transform="translate(-300 0)">
         <path d="M282 100L196 340H404L318 100Z" fill="url(#cone)" pointer-events="none"/>
         <circle cx="300" cy="102" r="30" fill="url(#warm)" class="glow" pointer-events="none"/><rect x="268" y="60" width="64" height="54" fill="transparent"/>
-        <ellipse cx="300" cy="103" rx="7" ry="5" fill="#FFF3D0"/>
+        <g class="wob top"><ellipse cx="300" cy="103" rx="7" ry="5" fill="#FFF3D0"/>
         <path d="M275 101C268 84 283 73 300 73C317 73 332 84 325 101C321 106 315 106 311 101C307 107 293 107 289 101C285 106 279 106 275 101Z" fill="#F6DF9E"/>
         <path d="M289 101C287 90 291 79 300 73C309 79 313 90 311 101C307 107 293 107 289 101Z" fill="#FCEFC9"/>
         <path d="M280 94C279 86 284 80 291 77" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none" stroke-linecap="round"/>
-        <path d="M293 74C295 68 305 68 307 74Z" fill="#6F8848"/>
+        <path d="M293 74C295 68 305 68 307 74Z" fill="#6F8848"/></g>
       </g></g>
     </g>
   </g>
   <g id="motes" pointer-events="none" transform="translate(300 104)"></g>
 
   <!-- name -->
-  <g data-at="name" transform="translate(24 102)"><g role="img" aria-label="tasya" transform="skewX(-8)"><!-- skewX is the tilt: 0 is straight up, -12 is more italic -->
+  <g data-at="name" transform="translate(25 110) scale(0.98)"><g role="img" aria-label="tasya" transform="skewX(-8)"><!-- skewX is the tilt: 0 is straight up, -12 is more italic -->
       <path fill="#4C3732" fill-rule="evenodd" d="M15.39 -61.69C14.84 -60.66 14.49 -59.48 14.01 -58.39C12.50 -55.03 10.46 -51.58 7.49 -49.32C6.17 -48.31 4.71 -47.48 3.21 -46.75C2.47 -46.38 1.67 -46.10 0.97 -45.65C0.69 -45.47 0.41 -45.24 0.22 -44.96C-0.07 -44.55 0.02 -44.19 0.10 -43.75C0.30 -43.56 0.43 -43.40 0.71 -43.31C2.39 -42.74 6.34 -43.52 8.37 -43.24C8.69 -41.25 8.45 -39.01 8.45 -36.97C8.45 -31.44 8.45 -25.90 8.45 -20.37C8.45 -15.82 8.18 -11.11 9.05 -6.62C9.35 -5.09 9.89 -3.59 10.87 -2.36C12.78 0.04 15.96 0.50 18.84 0.53C22.45 0.57 26.26 0.25 29.53 -1.39C30.53 -1.89 31.43 -2.54 32.37 -3.12C34.12 -2.35 35.55 -1.33 37.46 -0.74C45.00 1.60 53.31 -0.12 58.21 -6.58C59.19 -7.88 59.99 -9.31 60.65 -10.79C60.95 -11.47 61.19 -12.27 61.57 -12.85C61.88 -10.60 61.53 -8.30 62.01 -6.03C62.79 -2.29 64.87 0.03 68.83 0.19C70.09 0.25 71.36 0.12 72.54 -0.35C73.63 -0.78 74.52 -1.53 75.48 -2.15C81.13 0.48 88.24 1.70 94.32 -0.21C98.53 -1.54 102.26 -4.55 103.63 -8.85C104.41 -11.27 104.48 -14.06 103.65 -16.48C99.58 -28.34 79.40 -25.22 81.34 -36.65C81.71 -38.78 83.01 -40.48 85.05 -41.25C86.66 -41.86 88.73 -42.12 90.42 -41.70C93.81 -40.87 96.75 -37.79 98.35 -34.81C98.79 -33.98 99.05 -33.05 99.45 -32.23L101.53 -32.26L101.13 -40.42C104.79 -40.06 105.33 -36.67 106.46 -33.79C109.33 -26.47 112.10 -19.11 114.94 -11.78C115.88 -9.35 116.81 -6.92 117.75 -4.49C118.57 -2.37 119.54 -0.25 119.87 2.02C120.11 3.75 119.11 6.22 118.54 7.86C118.06 9.22 117.39 11.53 116.31 12.51C115.85 12.92 115.09 13.42 114.47 13.50C113.22 13.68 111.01 12.93 109.51 13.01C108.93 13.04 108.44 13.26 107.89 13.37C106.57 13.63 105.53 13.99 105.10 15.41C104.81 16.36 105.04 17.34 105.54 18.17C107.50 21.50 111.52 20.59 114.20 18.73C116.09 17.42 117.51 15.54 118.59 13.53C120.48 10.02 122.10 4.99 123.55 1.17C126.36 -6.29 129.22 -13.73 132.09 -21.16C132.79 -22.98 133.97 -26.76 134.88 -28.23C134.95 -26.96 134.71 -25.63 134.68 -24.34C134.61 -20.11 135.21 -15.78 136.87 -11.87C138.08 -9.00 139.93 -6.36 142.38 -4.43C149.12 0.90 159.98 1.25 166.59 -4.46C168.69 -6.27 170.26 -8.59 171.41 -11.10C171.77 -11.87 172.03 -12.70 172.42 -13.44C172.60 -12.57 172.52 -11.57 172.52 -10.65C172.52 -8.16 172.81 -5.53 174.10 -3.35C175.01 -1.80 176.52 -0.89 178.27 -0.55C179.90 -0.23 181.69 -0.29 183.27 -0.86C186.36 -1.99 189.12 -5.11 189.99 -8.25L188.81 -8.99C187.93 -8.55 187.21 -7.83 186.26 -7.43C184.92 -6.86 182.85 -7.04 181.78 -8.07C181.15 -8.69 180.83 -9.56 180.69 -10.42C180.33 -12.60 180.56 -16.98 180.56 -19.38C180.56 -26.54 180.51 -33.70 180.48 -40.86C180.47 -43.04 180.46 -45.22 180.45 -47.40C180.44 -48.50 180.52 -49.64 180.38 -50.72C180.08 -50.86 179.67 -51.12 179.31 -51.10C178.66 -51.05 173.54 -48.04 172.27 -47.57C169.61 -48.65 166.99 -49.73 164.15 -50.29C158.33 -51.44 151.86 -49.94 146.86 -46.85C145.68 -46.12 144.56 -45.29 143.50 -44.39C143.03 -43.98 142.51 -43.21 141.93 -42.99C141.42 -42.79 140.68 -42.88 140.14 -42.84C137.41 -42.68 134.67 -42.65 131.94 -42.81C130.18 -42.91 128.39 -43.16 126.65 -43.21L126.61 -41.52C128.37 -40.77 133.27 -40.38 134.22 -38.87C134.86 -37.87 134.62 -36.33 134.37 -35.24C133.93 -33.33 133.05 -31.45 132.37 -29.62C131.33 -26.82 130.34 -24.00 129.31 -21.19C128.09 -17.91 126.93 -14.60 125.71 -11.32C125.23 -10.01 124.85 -8.60 124.22 -7.37C123.38 -8.63 123.00 -10.48 122.46 -11.94C121.24 -15.26 120.10 -18.62 118.87 -21.95C117.69 -25.14 116.59 -28.35 115.42 -31.54C114.69 -33.51 113.87 -35.49 113.27 -37.51C113.12 -38.02 113.06 -38.57 113.29 -39.07C114.30 -41.20 118.64 -40.77 120.56 -41.41L120.56 -43.18C118.65 -43.26 116.58 -42.87 114.63 -42.79C111.01 -42.63 107.37 -42.72 103.74 -42.91C101.98 -43.00 100.10 -42.97 98.37 -43.27C97.55 -43.42 96.73 -43.81 95.91 -44.00C93.57 -44.55 91.12 -44.75 88.72 -44.65C85.93 -44.53 83.12 -43.91 80.64 -42.61C77.56 -40.99 75.06 -38.13 74.51 -34.62C74.26 -33.01 74.36 -31.30 74.76 -29.72C77.61 -18.36 97.71 -20.54 98.15 -9.93C98.40 -3.65 91.88 -0.65 86.46 -2.39C84.01 -3.18 81.86 -4.87 80.22 -6.83C78.87 -8.45 77.86 -10.35 77.13 -12.33C76.85 -13.09 76.65 -13.90 76.35 -14.63L74.45 -14.60C74.27 -12.11 75.25 -9.23 74.97 -6.77C73.22 -6.29 71.07 -6.69 70.22 -8.48C69.90 -9.15 69.78 -9.91 69.72 -10.65C69.49 -13.92 69.68 -18.05 69.67 -21.42C69.65 -28.81 69.62 -36.20 69.59 -43.60C69.58 -45.75 69.75 -48.00 69.53 -50.13L68.40 -50.54L61.43 -47.01C59.79 -47.58 58.20 -48.35 56.53 -48.87C50.53 -50.75 44.39 -50.35 38.67 -47.71C37.70 -47.26 36.75 -46.76 35.84 -46.20C35.22 -45.81 34.60 -45.32 33.96 -45.03L33.83 -48.65L17.21 -48.46L16.92 -61.68L15.39 -61.69ZM158.46 -46.69C136.17 -45.82 138.80 -5.99 157.57 -5.96C158.86 -5.96 160.08 -6.00 161.32 -6.37C167.88 -8.31 171.24 -15.82 172.19 -22.05C172.55 -24.38 172.56 -26.73 172.51 -29.08C172.41 -33.83 171.83 -39.28 168.52 -42.97C165.97 -45.82 162.18 -46.84 158.46 -46.69ZM47.26 -46.11C25.63 -44.77 27.47 -5.75 47.01 -5.37C55.25 -5.21 59.83 -13.48 61.16 -20.60C61.59 -22.87 61.63 -25.13 61.63 -27.43C61.61 -32.30 61.24 -37.88 58.09 -41.86C55.49 -45.16 51.33 -46.37 47.26 -46.11ZM17.18 -43.47C17.04 -42.13 17.13 -40.73 17.13 -39.37C17.13 -36.85 17.13 -34.33 17.13 -31.81C17.13 -25.49 16.81 -18.50 17.38 -12.26C17.55 -10.36 17.70 -8.02 18.69 -6.35C20.53 -3.24 27.04 -3.78 29.61 -5.53C28.40 -7.22 27.14 -8.79 26.24 -10.72C22.34 -19.13 23.03 -30.42 27.90 -38.28C28.74 -39.63 29.71 -40.93 30.81 -42.09C31.40 -42.71 32.07 -43.28 32.61 -43.90C31.72 -44.09 18.19 -43.71 17.18 -43.47Z"/>
       <g transform="translate(47 -27.2)"><g class="name-flower" style="--dl:0s"><path fill="#E7B6BA" stroke="#E7B6BA" stroke-width=".7" stroke-linejoin="round" d="M-3.34 -3.98C-9.56 -12.38 8.21 -13.31 2.91 -4.31C8.95 -12.21 14.57 4.11 5.02 1.35C14.84 3.77 1.67 15.22 0.27 5.19C-0.11 15.98 -14.98 5.57 -4.85 1.86C-14.22 5.67 -10.30 -11.33 -3.34 -3.98Z"/><path fill="#8EA160" d="M3.6 9.4C3.6 5.8 8.2 .9 11.2 .8C13.2 2.400 8.400 9.200 3.600 9.400Z"/><ellipse cx=".1" cy="-.1" rx="2.45" ry="2.35" fill="#F2DDA8"/></g></g>
       <g transform="translate(157.7 -27.2)"><g class="name-flower" style="--dl:-2.4s"><path fill="#D88F9C" stroke="#D88F9C" stroke-width=".7" stroke-linejoin="round" d="M-2.83 -4.36C-8.30 -13.46 9.66 -12.52 3.17 -4.13C9.49 -12.44 14.99 4.49 4.89 1.78C13.76 5.90 -0.73 14.96 -0.23 5.20C-0.61 15.30 -14.54 4.80 -5.00 1.43C-15.53 3.76 -9.03 -13.19 -2.83 -4.36Z"/><path fill="#8EA160" d="M3.6 9.4C3.6 5.8 8.2 .9 11.2 .8C13.2 2.400 8.400 9.200 3.600 9.400Z"/><ellipse cx=".1" cy="-.1" rx="2.45" ry="2.35" fill="#F2DDA8"/></g></g>
     </g></g>
-  <g data-at="tag" transform="translate(30 146)"><text class="t-sans" font-size="12.5" letter-spacing=".3" fill="#8B5C5E">tap anything on the shelves</text></g>
+  <g data-at="tag" transform="translate(30 146)"><text class="t-sans" font-size="12.5" letter-spacing=".3" fill="#8B5C5E" id="line">tap anything on the shelves</text></g>
 
   <!-- shelves -->
   <g data-shelf="0" transform="translate(0 340)"><use href="#plank" x="-2520"/></g>
@@ -264,32 +271,32 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
   <g data-shelf="2" transform="translate(0 780)"><use href="#plank" x="-2520"/></g>
 
   <!-- little memories on a string -->
-  <g data-at="garland" transform="translate(200 597)">
+  <g data-at="garland" transform="translate(232 597) scale(0.96)">
     <path d="M-140 0Q0 28 140 0" fill="none" stroke="#B98F80" stroke-width="1"/>
     <circle cx="-140" r="2.600" fill="#D9B98F"/><circle cx="140" r="2.600" fill="#D9B98F"/>
-    <g transform="translate(-108 5.7)"><g class="swing" style="--d:4.6s"><g transform="rotate(4)">
-      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#F8D2B8"/><circle cx="3" cy="13" r="4" fill="#FFF3D3"/><rect x="-11" y="15" width="22" height="5" fill="#B7CDD3"/><rect x="-11" y="19" width="22" height="6" fill="#EAD5B8"/>
+    <g transform="translate(-108 5.7)"><g class="swing" style="--b:0.00s"><g transform="rotate(4)"><rect x="-15" y="-5" width="30" height="40" fill="transparent"/><g class="wob top">
+      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#F8D2B8"/><circle cx="3" cy="13" r="4" fill="#FFF3D3"/><rect x="-11" y="15" width="22" height="5" fill="#B7CDD3"/><rect x="-11" y="19" width="22" height="6" fill="#EAD5B8"/></g>
     </g></g></g>
-    <g transform="translate(-65 11)"><g class="swing" style="--d:5.4s"><g transform="rotate(-3)">
-      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#CFE0E6"/><path d="M-11 18L-4 10L2 16L6 12L11 17V25H-11Z" fill="#86A154"/><path d="M-11 21C-4 18 4 22 11 20V25H-11Z" fill="#64803F"/>
+    <g transform="translate(-65 11)"><g class="swing" style="--b:0.13s"><g transform="rotate(-3)"><rect x="-15" y="-5" width="30" height="40" fill="transparent"/><g class="wob top">
+      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#CFE0E6"/><path d="M-11 18L-4 10L2 16L6 12L11 17V25H-11Z" fill="#86A154"/><path d="M-11 21C-4 18 4 22 11 20V25H-11Z" fill="#64803F"/></g>
     </g></g></g>
-    <g transform="translate(-22 13.7)"><g class="swing" style="--d:4.9s"><g transform="rotate(2)">
-      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#EBDCC8"/><circle cy="13.5" r="8" fill="#FFFDF9"/><circle cy="13.5" r="6" fill="#86A544"/><use href="#heart" transform="translate(0 14) scale(.62)" fill="#EEF1DC"/>
+    <g transform="translate(-22 13.7)"><g class="swing" style="--b:0.26s"><g transform="rotate(2)"><rect x="-15" y="-5" width="30" height="40" fill="transparent"/><g class="wob top">
+      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#EBDCC8"/><circle cy="13.5" r="8" fill="#FFFDF9"/><circle cy="13.5" r="6" fill="#86A544"/><use href="#heart" transform="translate(0 14) scale(.62)" fill="#EEF1DC"/></g>
     </g></g></g>
-    <g transform="translate(22 13.7)"><g class="swing" style="--d:5.8s"><g transform="rotate(-4)">
-      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#93AA5F"/><use href="#bloom" transform="translate(-4 11) scale(.72)" fill="#F2B3BC"/><use href="#bloom" transform="translate(5 17) scale(.62)" fill="#FFF6F0"/><use href="#bloom" transform="translate(6 7) scale(.5)" fill="#E892A2"/>
+    <g transform="translate(22 13.7)"><g class="swing" style="--b:0.39s"><g transform="rotate(-4)"><rect x="-15" y="-5" width="30" height="40" fill="transparent"/><g class="wob top">
+      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#93AA5F"/><use href="#bloom" transform="translate(-4 11) scale(.72)" fill="#F2B3BC"/><use href="#bloom" transform="translate(5 17) scale(.62)" fill="#FFF6F0"/><use href="#bloom" transform="translate(6 7) scale(.5)" fill="#E892A2"/></g>
     </g></g></g>
-    <g transform="translate(65 11)"><g class="swing" style="--d:4.4s"><g transform="rotate(3)">
-      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#D6E3E8"/><rect x="-11" y="9" width="7" height="16" fill="#F4C9CB"/><rect x="-4" y="6" width="8" height="19" fill="#F5DDA6"/><rect x="4" y="11" width="7" height="14" fill="#A3B672"/><path d="M-9 13h3v3h-3zM-2 10h1.6v3H-2zM1 10h1.6v3H1zM6 14h3v3h-3z" fill="#FFFDF9"/>
+    <g transform="translate(65 11)"><g class="swing" style="--b:0.52s"><g transform="rotate(3)"><rect x="-15" y="-5" width="30" height="40" fill="transparent"/><g class="wob top">
+      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#D6E3E8"/><rect x="-11" y="9" width="7" height="16" fill="#F4C9CB"/><rect x="-4" y="6" width="8" height="19" fill="#F5DDA6"/><rect x="4" y="11" width="7" height="14" fill="#A3B672"/><path d="M-9 13h3v3h-3zM-2 10h1.6v3H-2zM1 10h1.6v3H1zM6 14h3v3h-3z" fill="#FFFDF9"/></g>
     </g></g></g>
-    <g transform="translate(108 5.7)"><g class="swing" style="--d:5.2s"><g transform="rotate(-3)">
-      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#F6D3C6"/><circle cx="0" cy="12" r="4" fill="#FFF3D3"/><path d="M-1.500 25V9H-3V12H-4.500V15.500H-6V19H-7.500V22H-9V25ZM1.500 25V9H3V12H4.500V15.500H6V19H7.500V22H9V25Z" fill="#A8685C"/>
+    <g transform="translate(108 5.7)"><g class="swing" style="--b:0.65s"><g transform="rotate(-3)"><rect x="-15" y="-5" width="30" height="40" fill="transparent"/><g class="wob top">
+      <rect x="-13" y="0" width="26" height="32" fill="#FFFDF9"/><rect x="-11" y="2" width="22" height="23" fill="#F6D3C6"/><circle cx="0" cy="12" r="4" fill="#FFF3D3"/><path d="M-1.500 25V9H-3V12H-4.500V15.500H-6V19H-7.500V22H-9V25ZM1.500 25V9H3V12H4.500V15.500H6V19H7.500V22H9V25Z" fill="#A8685C"/></g>
     </g></g></g>
     <g fill="#D9B98F"><rect x="-109.5" y="2.4" width="3" height="7" rx="1"/><rect x="-66.5" y="7.7" width="3" height="7" rx="1"/><rect x="-23.5" y="10.4" width="3" height="7" rx="1"/><rect x="20.5" y="10.4" width="3" height="7" rx="1"/><rect x="63.5" y="7.7" width="3" height="7" rx="1"/><rect x="106.5" y="2.4" width="3" height="7" rx="1"/></g>
   </g>
 
   <!-- candle with a ribbon -->
-  <g data-at="candle" transform="translate(208 340)"><g transform="translate(-200 -340)">
+  <g data-at="candle" transform="translate(205 340)"><g transform="translate(-200 -340)">
     <rect x="180" y="222" width="40" height="118" fill="transparent"/>
     <ellipse cx="200" cy="340" rx="24" ry="5" fill="url(#contact)"/>
     <circle cx="200" cy="242" r="30" fill="url(#warm)" class="glow"/>
@@ -303,36 +310,36 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
   </g></g>
 
   <!-- flowers in a powder blue vase -->
-  <g data-at="vase" transform="translate(292 340)"><g transform="translate(-306 -338)">
+  <g data-at="vase" transform="translate(293 340)"><g transform="translate(-306 -338)">
     <rect x="270" y="150" width="74" height="188" fill="transparent"/>
     <ellipse cx="306" cy="338" rx="34" ry="5" fill="url(#contact)"/>
-    <g transform="translate(306 274)"><g class="sway-b" style="animation-duration:6s">
+    <g class="wob big"><g transform="translate(306 274)"><g class="sway-b" style="animation-duration:6s">
       <path class="branch" d="M0 0C-2-30-10-62-26-104" fill="none" stroke="#667A42" stroke-width="1.5"/>
       <path class="branch" d="M2 0C6-26 14-50 30-82" fill="none" stroke="#667A42" stroke-width="1.4"/>
       <path class="branch" d="M0 0C0-36 4-70 2-124" fill="none" stroke="#667A42" stroke-width="1.5"/>
-      <g id="leaves"></g>
+      <g id="leaves"><use href="#oleaf" fill="#64803F" transform="translate(-1.3 -13.9) rotate(-126.2) translate(7 0) scale(1.18)"/><use href="#oleaf" fill="#86A154" transform="translate(-2.5 -21.9) rotate(-54.3) translate(7 0) scale(1.19)"/><use href="#oleaf" fill="#64803F" transform="translate(-3.8 -29.7) rotate(-132.3) translate(7 0) scale(1.11)"/><use href="#oleaf" fill="#64803F" transform="translate(-5.4 -37.6) rotate(-70.0) translate(7 0) scale(1.03)"/><use href="#oleaf" fill="#64803F" transform="translate(-7.2 -45.4) rotate(-142.2) translate(7 0) scale(1.32)"/><use href="#oleaf" fill="#64803F" transform="translate(-9.2 -53.1) rotate(-69.9) translate(7 0) scale(1.28)"/><use href="#oleaf" fill="#86A154" transform="translate(-11.4 -60.8) rotate(-149.0) translate(7 0) scale(1.21)"/><use href="#oleaf" fill="#86A154" transform="translate(-13.6 -68.5) rotate(-58.6) translate(7 0) scale(1.31)"/><use href="#oleaf" fill="#86A154" transform="translate(-16.1 -76.1) rotate(-152.0) translate(7 0) scale(1.06)"/><use href="#oleaf" fill="#86A154" transform="translate(-18.6 -83.7) rotate(-65.1) translate(7 0) scale(1.00)"/><use href="#oleaf" fill="#86A154" transform="translate(-21.3 -91.2) rotate(-148.3) translate(7 0) scale(1.35)"/><use href="#oleaf" fill="#64803F" transform="translate(-24.0 -98.8) rotate(-67.4) translate(7 0) scale(1.31)"/><use href="#oleaf" fill="#64803F" transform="translate(4.5 -13.8) rotate(-114.1) translate(7 0) scale(1.24)"/><use href="#oleaf" fill="#86A154" transform="translate(6.4 -21.6) rotate(-38.1) translate(7 0) scale(1.08)"/><use href="#oleaf" fill="#64803F" transform="translate(8.5 -29.3) rotate(-120.4) translate(7 0) scale(1.17)"/><use href="#oleaf" fill="#64803F" transform="translate(10.9 -36.9) rotate(-38.1) translate(7 0) scale(1.07)"/><use href="#oleaf" fill="#86A154" transform="translate(13.5 -44.5) rotate(-110.1) translate(7 0) scale(1.09)"/><use href="#oleaf" fill="#86A154" transform="translate(16.4 -51.9) rotate(-18.9) translate(7 0) scale(1.12)"/><use href="#oleaf" fill="#86A154" transform="translate(19.4 -59.3) rotate(-101.9) translate(7 0) scale(1.04)"/><use href="#oleaf" fill="#64803F" transform="translate(22.7 -66.6) rotate(-16.5) translate(7 0) scale(1.12)"/><use href="#oleaf" fill="#86A154" transform="translate(26.0 -73.9) rotate(-102.1) translate(7 0) scale(1.09)"/><use href="#oleaf" fill="#86A154" transform="translate(29.5 -81.1) rotate(-24.1) translate(7 0) scale(1.06)"/><use href="#oleaf" fill="#64803F" transform="translate(0.2 -14.0) rotate(-138.5) translate(7 0) scale(1.01)"/><use href="#oleaf" fill="#64803F" transform="translate(0.4 -22.0) rotate(-55.7) translate(7 0) scale(1.24)"/><use href="#oleaf" fill="#86A154" transform="translate(0.7 -30.0) rotate(-136.8) translate(7 0) scale(1.26)"/><use href="#oleaf" fill="#64803F" transform="translate(1.0 -38.0) rotate(-46.4) translate(7 0) scale(1.32)"/><use href="#oleaf" fill="#86A154" transform="translate(1.4 -46.0) rotate(-132.0) translate(7 0) scale(1.37)"/><use href="#oleaf" fill="#64803F" transform="translate(1.7 -54.0) rotate(-38.6) translate(7 0) scale(1.09)"/><use href="#oleaf" fill="#64803F" transform="translate(2.0 -62.0) rotate(-132.6) translate(7 0) scale(1.04)"/><use href="#oleaf" fill="#64803F" transform="translate(2.2 -70.0) rotate(-53.6) translate(7 0) scale(1.27)"/><use href="#oleaf" fill="#64803F" transform="translate(2.4 -78.0) rotate(-129.7) translate(7 0) scale(1.39)"/><use href="#oleaf" fill="#86A154" transform="translate(2.5 -86.0) rotate(-53.5) translate(7 0) scale(1.21)"/><use href="#oleaf" fill="#86A154" transform="translate(2.6 -94.0) rotate(-138.0) translate(7 0) scale(1.37)"/><use href="#oleaf" fill="#86A154" transform="translate(2.5 -102.0) rotate(-57.7) translate(7 0) scale(1.23)"/><use href="#oleaf" fill="#86A154" transform="translate(2.4 -110.0) rotate(-133.9) translate(7 0) scale(1.01)"/><use href="#oleaf" fill="#64803F" transform="translate(2.2 -118.0) rotate(-41.9) translate(7 0) scale(1.36)"/><use href="#bloom" fill="#F0A9B5" transform="translate(-7.4 -60.5) rotate(1) scale(1.24)"/><use href="#peony" fill="#F7DE97" transform="translate(-23.0 -98.1) rotate(9) scale(1.02)"/><use href="#bloom" fill="#E58C9C" transform="translate(-26.0 -104.0) rotate(20) scale(1.15)"/><use href="#bloom" fill="#FBEBC0" transform="translate(17.1 -60.3) rotate(110) scale(1.27)"/><use href="#peony" fill="#F3BFA6" transform="translate(30.0 -82.0) rotate(20) scale(1.15)"/><use href="#bloom" fill="#F0A9B5" transform="translate(1.7 -64.7) rotate(79) scale(0.99)"/><use href="#bloom" fill="#F7DE97" transform="translate(4.9 -103.4) rotate(103) scale(0.93)"/><use href="#peony" fill="#E58C9C" transform="translate(2.0 -124.0) rotate(20) scale(1.15)"/></g>
     </g></g>
     <path d="M290 338C280 322 281 302 294 292C299 288 299 282 296 274H316C313 282 313 288 318 292C331 302 332 322 322 338Z" fill="#CBDAE3"/>
     <path d="M290 338C280 322 281 302 294 292C299 288 299 282 296 274H316C313 282 313 288 318 292C331 302 332 322 322 338Z" fill="url(#vaseShade)"/>
     <path d="M291 326C287 317 288 307 295 300" stroke="#fff" stroke-width="2.4" opacity=".65" fill="none" stroke-linecap="round"/><path d="M296 274H316" stroke="#B4C6D1" stroke-width="2" stroke-linecap="round"/>
-    <use href="#bow" transform="translate(306 287) scale(.95)" fill="#E9A2AE"/>
+    <use href="#bow" transform="translate(306 287) scale(.95)" fill="#E9A2AE"/></g>
   </g></g>
 
   <!-- watering can: tap it (or the vase) to water the flowers -->
-  <g data-at="can" transform="translate(240 340) scale(.88)">
+  <g data-at="can" transform="translate(240 340) scale(0.88)">
     <ellipse class="can-shadow" cx="1" rx="17" ry="3.5" fill="url(#contact)"/>
     <g id="can"><g class="can-wig">
       <rect x="-20" y="-34" width="46" height="35" fill="transparent"/>
-      <path d="M-9-16.500C-19-18-19-4-10-4" fill="none" stroke="#DDB557" stroke-width="2.200" stroke-linecap="round"/>
+      <g class="wob"><path d="M-9-16.500C-19-18-19-4-10-4" fill="none" stroke="#DDB557" stroke-width="2.200" stroke-linecap="round"/>
       <path d="M-7-20C-6-30 7-30 8-20" fill="none" stroke="#DDB557" stroke-width="2.200" stroke-linecap="round"/>
       <path d="M8-6L20-21" stroke="#DDB557" stroke-width="3.600" stroke-linecap="round"/><path d="M16.500-23.500L24-17.500" stroke="#F1CF7E" stroke-width="3.400" stroke-linecap="round"/>
       <path d="M-9.500-20H9.500L11-1.500C11-.6 10.300 0 9.500 0H-9.500C-10.300 0-11-.6-11-1.500Z" fill="#F1CF7E"/><path d="M-9.800-16.500H9.800" stroke="#DDB557" stroke-width="1.200"/><path d="M-6.500-12.500L-7-4" stroke="#fff" stroke-width="1.600" opacity=".65" stroke-linecap="round"/>
-      <use href="#heart" transform="translate(1.500 -8) scale(.75)" fill="#FFFBF1"/>
+      <use href="#heart" transform="translate(1.500 -8) scale(.75)" fill="#FFFBF1"/></g>
     </g></g>
   </g>
 
   <!-- hanging plant (phone and tablet) -->
-  <g data-at="hanging" transform="translate(200 362)"><g class="swing" style="--d:6.2s">
+  <g data-at="hanging" transform="translate(199 362)"><g class="swing" style="--d:6.2s">
     <path d="M0-2L-16 36M0-2L16 36M0-2V34" fill="none" stroke="#E9DCC6" stroke-width="1.300"/><circle r="2.200" fill="#D9B98F"/>
     <g><use href="#heartleaf" transform="translate(-9 33) rotate(-55) scale(1.1)" fill="#64803F"/><use href="#heartleaf" transform="translate(9 33) rotate(50) scale(1.1)" fill="#738F48"/><use href="#heartleaf" transform="translate(0 33) rotate(-4) scale(1.2)" fill="#86A154"/><use href="#heartleaf" transform="translate(-13 34) rotate(-100) scale(0.95)" fill="#738F48"/><use href="#heartleaf" transform="translate(13 34) rotate(98) scale(0.95)" fill="#64803F"/><use href="#heartleaf" transform="translate(-4 34) rotate(-30) scale(0.95)" fill="#738F48"/><use href="#heartleaf" transform="translate(5 34) rotate(24) scale(0.95)" fill="#64803F"/></g>
     <path d="M-18 35H18C18 49 10 56 0 56C-10 56-18 49-18 35Z" fill="#FFFDF9"/><path d="M-17.300 41H17.300C16.800 44 16 46 14.800 48H-14.800C-16 46-16.800 44-17.300 41Z" fill="#F3D98F"/>
@@ -348,17 +355,17 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 
   <!-- books, iced matcha, croissant -->
   <g data-at="books" transform="translate(302 780)"><g class="lift"><g class="wig"><g transform="translate(-302 -778)">
-    <ellipse cx="302" cy="778" rx="84" ry="6" fill="url(#contact)"/>
-    <rect x="232" y="754" width="140" height="24" rx="2.5" fill="#6F8848"/><text class="t-sans" x="244" y="769.5" font-size="9" fill="#FFFDF6">places i’d go back to</text><path d="M358 754v24" stroke="#FFFDF6" stroke-width="1.6" opacity=".7"/>
-    <rect x="242" y="732" width="118" height="22" rx="2.5" fill="#E9AEB6"/><text class="t-sans" x="254" y="746.5" font-size="9" fill="#6B3440">people i love</text><use href="#heart" transform="translate(347 743.5) scale(.8)" fill="#FFF9F5"/>
-    <rect x="250" y="718" width="104" height="14" rx="2" fill="#FFFDF9"/><path d="M252 722.5H350M252 727H350" stroke="#E5D6C6" stroke-width=".8"/>
+    <ellipse cx="302" cy="778" rx="92" ry="6" fill="url(#contact)"/>
+    <rect x="226" y="754" width="152" height="24" rx="2.5" fill="#6F8848"/><text class="t-sans" x="238" y="769.5" font-size="9" fill="#FFFDF6">romanticising the ordinary</text><path d="M366 754v24" stroke="#FFFDF6" stroke-width="1.6" opacity=".7"/>
+    <rect x="235" y="732" width="133" height="22" rx="2.5" fill="#E9AEB6"/><text class="t-sans" x="243.5" y="746.5" font-size="9" fill="#6B3440">collecting little moments</text>
+    <rect x="245" y="718" width="114" height="14" rx="2" fill="#FFFDF9"/><path d="M247 722.5H355M247 727H355" stroke="#E5D6C6" stroke-width=".8"/>
     <g id="matcha" transform="translate(276 718) scale(1.15)">
       <rect x="-16" y="-54" width="32" height="55" fill="transparent"/>
-      <path d="M7-54L-3-20" stroke="#EBC76C" stroke-width="2.2" stroke-linecap="round"/>
+      <g class="wob"><path d="M7-54L-3-20" stroke="#EBC76C" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M-14-41H14L11-2C11-1 10 0 9 0H-9C-10 0-11-1-11-2Z" fill="#fff" opacity=".55"/>
       <g clip-path="url(#glass)"><g class="liquid"><path d="M-11.9-14H11.9L11-2C11-1 10 0 9 0H-9C-10 0-11-1-11-2Z" fill="#FFFBF3"/><path d="M-12.6-22H12.6L11.9-13C6-15-5-11-11.9-13Z" fill="#CFDBA8"/><path d="M-13.3-32H13.3L12.6-21C6-19-5-24-12.6-21Z" fill="#86A544"/></g></g>
       <g clip-path="url(#glass)"><g class="ice"><rect x="-8" y="-35" width="8" height="8" rx="2" fill="#fff" opacity=".6" transform="rotate(12 -4 -31)"/><rect x="2" y="-33" width="7" height="7" rx="2" fill="#fff" opacity=".5" transform="rotate(-10 5 -30)"/></g></g>
-      <path d="M-14-41H14L11-2C11-1 10 0 9 0H-9C-10 0-11-1-11-2Z" fill="none" stroke="#D9C8BE" stroke-width=".9"/><path d="M-9.5-34L-7.8-8" stroke="#fff" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>
+      <path d="M-14-41H14L11-2C11-1 10 0 9 0H-9C-10 0-11-1-11-2Z" fill="none" stroke="#D9C8BE" stroke-width=".9"/><path d="M-9.5-34L-7.8-8" stroke="#fff" stroke-width="1.6" opacity=".6" stroke-linecap="round"/></g>
     </g>
     <ellipse cx="330" cy="716" rx="23" ry="3.6" fill="#FFFDF9" stroke="#E3D2C6" stroke-width=".8"/><ellipse cx="330" cy="716" rx="19.500" ry="2" fill="#5A3F38" opacity=".14"/>
     <path d="M311.500 715.500C309 711 312 705.500 317 703.500C321 698 339 698 343 703.500C348 705.500 351 711 348.500 715.500C346.500 717.600 341 716.800 330 716.800C319 716.800 313.500 717.600 311.500 715.500Z" fill="#E0AE72"/>
@@ -396,18 +403,18 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
         </g>
       </g></g>
     </g></g>
-    <g data-lbl="ig" transform="translate(100 340)"><rect x="-70" width="140" height="22" fill="transparent"/><text class="lbl" y="15" text-anchor="middle">instagram ↗︎</text><path class="uline" d="M-34 18.5H34"/></g>
+    <g data-lbl="ig" transform="translate(100 340)"><rect x="-70" width="140" height="22" fill="transparent"/><g class="tag" transform="translate(0.0 -1.1) scale(1.1)"><text class="lbl" y="15" text-anchor="middle">my photo dump ↗︎</text><path class="uline" d="M-46.3 18.5H46.3"/></g></g>
   </a>
 
   <!-- the wire from the phone to the edge of the shelf. It sits behind the phone, so the plug always stays in -->
-  <g id="wire" pointer-events="none" transform="translate(28 560)">
-    <g fill="none" stroke-linecap="round"><path class="lead" stroke="#D3BBAA" stroke-width="3"/><path class="lead" stroke="#FFFDF9" stroke-width="1.800"/></g>
-    <rect id="jack" x="-7" width="18" height="4.400" y="-2.200" rx="1.600" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".7"/>
+  <g id="wire" pointer-events="none" transform="translate(31 560)">
+    <g fill="none" stroke-linecap="round"><path class="lead" d="M16.5 -16.5C6.75 -14 0 -10.2 0 16" stroke="#D3BBAA" stroke-width="3"/><path class="lead" d="M16.5 -16.5C6.75 -14 0 -10.2 0 16" stroke="#FFFDF9" stroke-width="1.800"/></g>
+    <rect id="jack" transform="translate(22.5 -17) rotate(-5)" x="-7" width="18" height="4.400" y="-2.200" rx="1.600" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".7"/>
   </g>
 
   <!-- tiktok: phone playing a video, daisies -->
   <a class="obj" href="https://www.tiktok.com/@gung_tasya" target="_blank" rel="noopener" aria-label="TikTok, @gung_tasya" style="--i:1" data-name="tiktok">
-    <g data-at="tt" transform="translate(108 560)"><g transform="translate(-112 -560)">
+    <g data-at="tt" transform="translate(104 560)"><g transform="translate(-112 -560)">
       <ellipse cx="112" cy="560" rx="74" ry="6" fill="url(#contact)"/>
       <rect x="46" y="425" width="136" height="136" fill="transparent"/>
       <g fill="#E99AA8"><use class="mote" style="--d:4.5s;--dx:8px" href="#heart" x="132" y="452"/><use class="mote" style="--d:5.5s;--dl:-2s;--dx:14px" href="#heart" x="136" y="466"/></g>
@@ -435,12 +442,12 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
         <path d="M144 533H172L168.5 559C168.3 560 167.5 560.5 166.5 560.5H149.5C148.5 560.5 147.7 560 147.5 559Z" fill="#F3D98F"/><rect x="142" y="530" width="32" height="6" rx="2.5" fill="#F9E8B8"/>
       </g></g>
     </g></g>
-    <g data-lbl="tt" transform="translate(108 560)"><rect x="-70" width="140" height="22" fill="transparent"/><text class="lbl" y="15" text-anchor="middle">tiktok ↗︎</text><path class="uline" d="M-24 18.5H24"/></g>
+    <g data-lbl="tt" transform="translate(104 560)"><rect x="-70" width="140" height="22" fill="transparent"/><g class="tag" transform="translate(0.0 -1.1) scale(1.1)"><text class="lbl" y="15" text-anchor="middle">watch my videos ↗︎</text><path class="uline" d="M-48.7 18.5H48.7"/></g></g>
   </a>
 
   <!-- spotify: wired earphones, plugged into the phone and hanging off the shelf -->
   <a class="obj" href="https://open.spotify.com/user/gungtasya" target="_blank" rel="noopener" aria-label="Spotify, gungtasya" style="--i:4" data-name="spotify">
-    <g data-at="sp" transform="translate(28 560)">
+    <g data-at="sp" transform="translate(31 560)">
       <rect x="-26" y="2" width="56" height="106" fill="transparent"/>
       <g fill="#64803F"><g class="mote" style="--d:4.800s;--dx:-6px"><ellipse cx="-21.600" cy="58" rx="2.100" ry="1.600"/><ellipse cx="-15.600" cy="56.500" rx="2.100" ry="1.600"/><path d="M-19.800 58V49.500L-13.800 48V56.500" fill="none" stroke="#64803F" stroke-width="1.200" stroke-linejoin="round"/></g><g class="mote" style="--d:5.600s;--dl:-2.500s;--dx:8px"><ellipse cx="19.500" cy="66" rx="2.300" ry="1.700" transform="rotate(-18 19.500 66)"/><path d="M21.600 65.500V56.500C22 58.500 24.600 58.800 24.600 61.500" fill="none" stroke="#64803F" stroke-width="1.100" stroke-linecap="round"/></g></g>
       <g transform="translate(0 16)"><g class="lift"><g class="wig"><g class="swing" style="--d:4.800s"><g transform="translate(0 -16)">
@@ -454,7 +461,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
         <g transform="translate(-8 62)"><path d="M-1.900 0H1.900V11H-1.900Z" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="-2.200" cy="13" rx="6" ry="5.300" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8"/><ellipse cx="-5.200" cy="13.200" rx="1.700" ry="3" fill="#8C7468"/></g>
         <g transform="translate(8 71)"><path d="M-1.900 0H1.900V11H-1.900Z" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="2.200" cy="13" rx="6" ry="5.300" fill="#FFFDF9" stroke="#D3BBAA" stroke-width=".8"/><ellipse cx="5.200" cy="13.200" rx="1.700" ry="3" fill="#8C7468"/></g>
       </g></g></g></g></g>
-      <g transform="translate(3 90)"><text class="lbl" y="15" text-anchor="middle">spotify ↗︎</text><path class="uline" d="M-26 18.500H26"/></g>
+      <g transform="translate(3 90)"><g class="tag" transform="translate(13.0 -1.1) scale(1.1)"><text class="lbl" y="15" text-anchor="middle">on repeat ↗︎</text><path class="uline" d="M-30.0 18.5H30.0"/></g></g>
     </g>
   </a>
 
@@ -481,7 +488,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
         <use href="#bloom" transform="translate(332 526) scale(1.250)" fill="#EFC765"/>
       </g></g>
     </g></g>
-    <g data-lbl="be" transform="translate(302 560)"><rect x="-70" width="140" height="22" fill="transparent"/><text class="lbl" y="15" text-anchor="middle">behance ↗︎</text><path class="uline" d="M-31 18.5H31"/></g>
+    <g data-lbl="be" transform="translate(302 560)"><rect x="-70" width="140" height="22" fill="transparent"/><g class="tag" transform="translate(0.0 -1.1) scale(1.1)"><text class="lbl" y="15" text-anchor="middle">things i made ↗︎</text><path class="uline" d="M-39.9 18.5H39.9"/></g></g>
   </a>
 
   <!-- linkedin: laptop -->
@@ -499,11 +506,11 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
         <path d="M27 768H177C177 773 173 777 168 777H36C31 777 27 773 27 768Z" fill="#F3E3DB"/><path d="M27 768H177V770H27Z" fill="#FFFDF9"/><path d="M88 768H116C116 771 114 772 112 772H92C90 772 88 771 88 768Z" fill="#DFC7BD"/>
       </g></g>
     </g></g>
-    <g data-lbl="li" transform="translate(106 780)"><rect x="-70" width="140" height="22" fill="transparent"/><text class="lbl" y="15" text-anchor="middle">linkedin ↗︎</text><path class="uline" d="M-29 18.5H29"/></g>
+    <g data-lbl="li" transform="translate(106 780)"><rect x="-70" width="140" height="22" fill="transparent"/><g class="tag" transform="translate(0.0 -1.1) scale(1.1)"><text class="lbl" y="15" text-anchor="middle">the work me ↗︎</text><path class="uline" d="M-37 18.5H37"/></g></g>
   </a>
 
   <!-- trailing plant -->
-  <g data-at="pothos" transform="translate(369 340)">
+  <g data-at="pothos" transform="translate(367 340)">
     <ellipse rx="24" ry="4" fill="url(#contact)"/>
     <g fill="#64803F"><use href="#heartleaf" transform="translate(-6 -24) rotate(-50) scale(1.1)"/><use href="#heartleaf" transform="translate(6 -24) rotate(45) scale(1.1)"/><use href="#heartleaf" transform="translate(0 -25) rotate(-8) scale(1.25)" fill="#7D994E"/><use href="#heartleaf" transform="translate(-9 -22) rotate(-95)" fill="#86A154"/></g>
     <path d="M-15-25H15L12-2C12-1 11 0 10 0H-10C-11 0-12-1-12-2Z" fill="#FFFDF9"/><path d="M-13.8-16H13.8L13.1-10.5H-13.1Z" fill="#F3D98F"/><path d="M-15-25H15" stroke="#EADBCB" stroke-width="1.5"/>
@@ -539,7 +546,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
      at       thing: [x, y, scale]   */
   const CREAM='#F9F1E6', MATCHA='#A9B97A', BUTTER='#FAF0D0';
   const LAYOUTS={
-    phone:{walls:[CREAM,MATCHA,BUTTER],w:400,h:850,lamp:[292,104],shelves:[[340],[560],[780]],label:1.1,
+    phone:{walls:[CREAM,MATCHA,BUTTER],w:400,h:850,lamp:[292,104],shelves:[[340],[560],[780]],label:1.1,labelAt:{sp:['left',14]},
       at:{name:[25,110,.98],tag:[30,146,1],ig:[100,340,1],candle:[205,340,1],can:[240,340,.88],vase:[293,340,1],pothos:[367,340,1],hanging:[199,362,1],
           tt:[104,560,1],sp:[31,560,1],be:[302,560,1],garland:[232,597,.96],li:[106,780,1],books:[302,780,1]}},
     tablet:{walls:[CREAM,MATCHA,BUTTER],w:600,h:850,lamp:[430,110],shelves:[[362],[574],[786]],label:1.15,
@@ -597,7 +604,14 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
       $(`[data-at="${k}"]`).setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
       const lb=$(`[data-lbl="${k}"]`); if(lb) lb.setAttribute('transform',`translate(${x} ${y})`);
     }
-    $$('.lbl').forEach(t=>t.setAttribute('transform',`translate(0 ${(1-L.label)*11}) scale(${L.label})`));
+    /* labels: the line under them is as long as the words. labelAt keeps one inside an edge: which side, where */
+    $$('.tag').forEach(g=>{
+      const k=g.closest('[data-lbl]')?.dataset.lbl||'sp', half=$('text',g).getComputedTextLength()/2;
+      $('.uline',g).setAttribute('d',`M${-half} 18.5H${half}`);
+      let dx=0; const edge=(L.labelAt||{})[k];
+      if(edge){const [x,,s]=L.at[k], own=k==='sp'?s:1, base=x+(k==='sp'?3*s:0), wide=half*L.label*own;dx=(edge[1]+(edge[0]==='left'?wide:-wide)-base)/own;}
+      g.setAttribute('transform',`translate(${dx} ${(1-L.label)*11}) scale(${L.label})`);
+    });
     $$('[data-shelf]').forEach((g,i)=>{const s=L.shelves[i];
       g.style.display=s?'':'none'; if(!s) return;
       g.setAttribute('transform',`translate(0 ${s[0]})`);
@@ -625,9 +639,10 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
   arrange();
   addEventListener('resize',arrange);
   addEventListener('load',arrange);
+  if(document.fonts) document.fonts.ready.then(()=>{last='';arrange();});   /* measure the labels with the real font */
 
   /* leaves and flowers along the branches */
-  const blooms=[];
+  const blooms=[]; $('#leaves').replaceChildren();
   $$('path.branch').forEach((p,bi)=>{
     const R=rng(bi*17+3), len=p.getTotalLength(), g=$('#leaves');
     for(let s=14,k=0;s<len;s+=8,k++){
@@ -658,23 +673,37 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
   }
 
   /* idle: wiggle + rings + hint */
-  const HINTS=['psst, tap anything on the shelves','the flowers are thirsty','try the lamp','have a sip of the matcha','tap one of the photos','blow out the candle'];
-  let t,h=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{$('.hint').textContent=HINTS[h++%HINTS.length];document.body.classList.add('idle');},4000);};
-  ['pointermove','pointerdown','scroll','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
+  const HINTS={lamp:'psst, try the lamp',flowers:'the flowers are thirsty',photos:'tap one of the photos',matcha:'have a sip of the matcha',candle:'blow out the candle',plants:'give a plant a little shake'};
+  const tried=new Set();
+  const body=document.body;
+  const say=()=>{
+    const left=Object.keys(HINTS).filter(k=>!tried.has(k)).map(k=>HINTS[k]);
+    if($('[data-at="candle"]').classList.contains('out')) left.push('light the candle again');
+    $('.hint').textContent=left.length?left[h++%left.length]:'now come say hi';
+  };
+  let t,h=0,opened=false;
+  const wake=()=>{body.classList.remove('idle');clearTimeout(t);if(opened) t=setTimeout(()=>{if(!body.classList.contains('hello')) say();body.classList.add('idle');},4000);};
+  ['pointermove','pointerdown','scroll','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+  addEventListener('pointerdown',()=>body.classList.remove('hello'));
+  const whenSeen=fn=>document.hidden?document.addEventListener('visibilitychange',fn,{once:true}):fn();   /* opened in a background tab: wait until someone looks */
+  addEventListener('load',()=>whenSeen(()=>setTimeout(()=>{
+    opened=true;say();body.classList.add('hello','idle');
+    setTimeout(()=>body.classList.remove('hello'),5000);
+  },5000)));
 
   /* badge that follows the mouse */
   let badge=()=>{};
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     const cur=$('.cursor'), ct=$('span',cur);
-    let over=false, rest;
-    const show=()=>{cur.classList.add('on');clearTimeout(rest);rest=setTimeout(hide,1800);};   /* mouse resting: the light fades away */
+    let over=null, rest;
+    const show=()=>{const a=over,say=a.dataset.tip||`my<b>↗︎</b>${a.dataset.name}`;if(ct.dataset.say!==say){ct.dataset.say=say;ct.innerHTML=say;}cur.classList.add('on');clearTimeout(rest);rest=setTimeout(hide,1800);};   /* mouse resting: the light fades away */
     const hide=()=>{cur.classList.remove('on');clearTimeout(rest);};
     addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;if(over) show();},{passive:true});
-    addEventListener('click',hide);
-    document.documentElement.addEventListener('pointerleave',()=>{over=false;hide();});
+    addEventListener('click',()=>{const tip=over?.dataset.tip;if(tip&&tip!==ct.dataset.say) show();else hide();});   /* the word changed (blow, light): show the new one right away */
+    document.documentElement.addEventListener('pointerleave',()=>{over=null;hide();});
     badge=a=>{
-      a.addEventListener('pointerenter',()=>{over=true;ct.innerHTML=a.dataset.tip||`my<b>↗︎</b>${a.dataset.name}`;show();});
-      a.addEventListener('pointerleave',()=>{over=false;hide();});
+      a.addEventListener('pointerenter',()=>{over=a;show();});
+      a.addEventListener('pointerleave',()=>{over=null;hide();});
     };
     $$('.obj').forEach(badge);
   }
@@ -687,10 +716,26 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
     g.addEventListener('click',()=>{if(!g.closest('a')) fn();});
     g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});
     badge(g);
+    const w=$('.wob',g);
+    if(w&&!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches) g.addEventListener('pointerenter',()=>wobble(w));
+  };
+  const wobble=w=>{
+    if(w.getAnimations().length) return;
+    const big=w.classList.contains('big'), turn=big?1.1:3, grow=big?.012:.04;
+    w.animate([[0,0],[-1,1],[.8,.8],[-.4,.4],[0,0]].map(([a,b])=>({transform:`rotate(${a*turn}deg) scale(${1+b*grow})`})),{duration:750,easing:'ease-in-out'});
+  };
+
+  /* a quiet thank you: when all six have been tried, the line under the name changes. No counter, no pop-up */
+  const find=k=>{
+    if(tried.has(k)) return; tried.add(k);
+    if(tried.size<Object.keys(HINTS).length) return;
+    const line=$('#line'), thanks=()=>{line.textContent='aw, you found everything';};
+    if(calm){thanks();return;}
+    setTimeout(()=>{line.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>{thanks();line.animate([{opacity:0},{opacity:1}],{duration:900,fill:'forwards'});};},1500);
   };
 
   /* lamp: day or evening */
-  play($('#lampHead'),'day or<br>evening','Lamp. Switch between day and evening',()=>{
+  play($('#lampHead'),'day or<br>evening','Lamp. Switch between day and evening',()=>{find('lamp');
     room.classList.add('changing');room.classList.toggle('evening');recolor();
     document.documentElement.style.background=room.classList.contains('evening')?'#BCA17B':'';
     setTimeout(()=>room.classList.remove('changing'),1000);
@@ -698,8 +743,10 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 
   /* candle: blow it out, light it again */
   const candle=$('[data-at="candle"]');
-  play(candle,'blow','Candle. Blow it out or light it again',()=>{
-    if(!candle.classList.toggle('out')||calm) return;
+  play(candle,'blow','Candle. Blow it out',()=>{find('candle');
+    const out=candle.classList.toggle('out');
+    candle.dataset.tip=out?'light':'blow';candle.setAttribute('aria-label',out?'Candle. Light it again':'Candle. Blow it out');
+    if(!out||calm) return;
     const [x,y,z]=spots.candle;
     for(let i=0;i<3;i++){
       const c=el('circle',{cx:x,cy:y-94*z,r:3+i,fill:'#B9ADA6',opacity:0},$('#fx'));
@@ -709,7 +756,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
 
   /* matcha: a few sips, then a new one */
   let sips=0;const LEFT=[1,.72,.45,.14];
-  play($('#matcha'),'sip','Iced matcha. Have a sip',()=>{
+  play($('#matcha'),'sip','Iced matcha. Have a sip',()=>{find('matcha');
     sips=(sips+1)%LEFT.length;
     $('.liquid').style.transform=`scaleY(${LEFT[sips]})`;$('.ice').style.transform=`translateY(${(1-LEFT[sips])*30}px)`;
   });
@@ -727,7 +774,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
       f.animate([{opacity:1,transform:`translate(0,0) rotate(0deg) scale(${size})`},{opacity:1,offset:.8},{opacity:0,transform:`translate(${dx}px,${130+Math.random()*50}px) rotate(${turn}deg) scale(${size})`}],{duration:2000+Math.random()*1000,delay:i*70,easing:'cubic-bezier(.35,.25,.65,.9)'}).onfinish=()=>g.remove();
     }
   };
-  const plant=(k,...how)=>play($(`[data-at="${k}"]`),'shake','Plant. Give it a little shake',()=>shake(k,...how));
+  const plant=(k,...how)=>play($(`[data-at="${k}"]`),'shake','Plant. Give it a little shake',()=>{find('plants');shake(k,...how);});
   plant('potted',-85,30,'.sway-b',['#oleaf'],GREEN);
   plant('hanging',45,16,'.swing',['#heartleaf'],GREEN);
   plant('pothos',10,14,'.swing',['#heartleaf'],GREEN);
@@ -766,8 +813,10 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
     $('[data-at="vase"] .sway-b').animate([{transform:'scale(1)'},{transform:'scale(1.03,.97)',offset:.3},{transform:'scale(.98,1.05)',offset:.7},{transform:'scale(1)'}],{duration:1500,delay:1700,easing:'ease-in-out',composite:'add'});
     setTimeout(bloom,2100);
   };
-  play(can,'water','Watering can. Water the flowers',water);
-  play($('[data-at="vase"]'),'water','Flowers. Water them',water);
+  play(can,'water','Watering can. Water the flowers',()=>{find('flowers');water();});
+  play($('[data-at="vase"]'),'water','Flowers. Water them',()=>{find('flowers');water();});
+  /* opening moment: the can waters the flowers once by itself, so people see that things move */
+  addEventListener('load',()=>whenSeen(()=>setTimeout(()=>{if(!calm&&!tried.has('flowers')) water();},1300)));
 
   /* photos on the string: tap to see one up close, swipe or use the arrows for the next, with a link to each post. Change the words and links here */
   const MEMORIES=[
@@ -820,7 +869,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
     if(calm){memo.close();return;}
     memo.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>memo.close();
   };
-  hangers.forEach((g,i)=>play(g,'look','Photo: '+MEMORIES[i][0],()=>look(i)));
+  hangers.forEach((g,i)=>play(g,'look','Photo: '+MEMORIES[i][0],()=>{find('photos');look(i);}));
   $('.prev',memo).addEventListener('click',()=>go(want-1));
   $('.next',memo).addEventListener('click',()=>go(want+1));
   $('.shut',memo).addEventListener('click',shut);
@@ -841,8 +890,7 @@ body{-webkit-user-select:none;user-select:none;font-family:var(--sans);color:var
     a.append(books);
     const lb=el('g',{'data-lbl':'books',class:'pop'},a);
     el('rect',{x:-70,width:140,height:22,fill:'transparent'},lb);
-    el('text',{class:'lbl',y:15,'text-anchor':'middle'},lb).textContent='portfolio ↗︎';
-    el('path',{class:'uline',d:'M-30 18.5H30'},lb);
+    lb.append($('[data-lbl="li"] .tag').cloneNode(true));$('.lbl',lb).textContent='my portfolio ↗︎';
     last=''; arrange(); badge(a);
   });
 })();
